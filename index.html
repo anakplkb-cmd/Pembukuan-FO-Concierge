@@ -1,0 +1,370 @@
+<!-- THUMBNAIL POSTINGAN BLOGGER (tersembunyi) -->
+<img src="https://placehold.co/600x400/1E3A2B/84E01B?text=Front+Office+%26+Concierge" alt="Front Office & Concierge" style="display:none">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&display=swap');
+#fo,#mod,#toast{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:14px;color:#111827;line-height:1.45}
+#fo *,#mod *{box-sizing:border-box}
+#fo{position:fixed;inset:0;z-index:2147483000;background:#F3F5F4;overflow:auto}
+.app{display:flex;min-height:100%}
+.sb{width:210px;flex:none;background:#1E3A2B;color:#fff;padding:16px 12px;position:sticky;top:0;height:100vh;overflow:auto}
+.sb h4{margin:4px 8px 16px;font-size:15px}.sb small{display:block;opacity:.6;font-weight:400;font-size:11px}
+.sb a{display:flex;align-items:center;gap:10px;padding:10px 12px;margin:2px 0;border-radius:12px;cursor:pointer;font-weight:500;color:#d7e5dc}
+.sb a.on{background:#84E01B;color:#14301f;font-weight:700}
+.mn{flex:1;padding:20px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:8px;flex-wrap:wrap}.top h2{margin:0;font-size:22px}
+.ban{background:#1E3A2B;color:#fff;border-radius:16px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.ban h3{margin:0}.ban p{margin:2px 0 0;opacity:.7;font-size:12px}
+.b1,.b2,.bd{display:inline-flex;align-items:center;gap:6px;border-radius:12px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer;border:0;margin:2px}
+.b1{background:#84E01B;color:#14301f}.b2{background:#fff;color:#1E3A2B;border:1px solid #d1d5db;font-weight:500}.bd{background:#1E3A2B;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
+.k{background:#fff;border-radius:16px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.08);transition:.15s}.k:hover{transform:translateY(-2px)}
+.k p{margin:0;font-size:12px;color:#6b7280;font-weight:500;display:flex;justify-content:space-between}.k b{font-size:22px;display:block;margin-top:10px}
+.card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.08);margin-bottom:16px;overflow-x:auto}.card h3{margin:0 0 10px}
+#fo table{width:100%;border-collapse:collapse}#fo th,#fo td{padding:9px 8px;border-bottom:1px solid #eef0ee;text-align:left;white-space:nowrap}#fo th{font-size:12px;color:#6b7280}
+.tag{padding:2px 9px;border-radius:99px;font-size:11px;font-weight:700;background:#FEF3C7;color:#92400e}.tag.g{background:#DCFCE7;color:#166534}.tag.r{background:#FEE2E2;color:#991b1b}
+.warn{background:#FEF3C7;border-radius:12px;padding:12px 16px;margin-bottom:16px;color:#92400e;font-weight:500}
+#mod{position:fixed;inset:0;z-index:2147483100;background:rgba(0,0,0,.5);align-items:center;justify-content:center;padding:12px}
+.mb{background:#fff;border-radius:16px;padding:20px;width:100%;max-width:540px;max-height:92vh;overflow:auto}.mb h3{margin:0 0 12px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fg label,.card>label{font-size:12px;color:#6b7280;font-weight:500;display:block}
+#fo input,#fo select,#fo textarea,#mod input,#mod select,#mod textarea{width:100%;padding:9px 10px;border:1px solid #d1d5db;border-radius:10px;font:inherit;margin-top:4px;background:#fff;color:#111827}
+.ra{text-align:right;margin-top:14px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:2147483200;background:#1E3A2B;color:#fff;padding:10px 18px;border-radius:12px;display:none;max-width:90%}#toast.er{background:#b91c1c}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.cd{background:#fff;border:1px solid #eef0ee;border-radius:10px;min-height:74px;padding:4px;font-size:11px;cursor:pointer;overflow:hidden}
+.cd i{display:block;font-style:normal;background:#DCFCE7;border-radius:6px;padding:1px 4px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cd.td{outline:2px solid #84E01B}.cd.e{background:none;border:0;cursor:default}.cd.hd{text-align:center;background:none;border:0;min-height:0;font-weight:700;color:#6b7280;cursor:default}
+.lg{max-width:380px;margin:8vh auto;background:#fff;border-radius:20px;padding:28px;box-shadow:0 4px 20px rgba(0,0,0,.1)}.lg h2{margin:0 0 4px}
+html,body{overscroll-behavior:none}
+#fo{-webkit-tap-highlight-color:transparent;overscroll-behavior:contain}
+#fo a,#fo button,#fo .k,#fo .cd{-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.sb h4{display:flex;align-items:center;gap:10px}
+.top .av,.top .hn,.bn,.fab{display:none}
+.av{width:36px;height:36px;border-radius:50%;background:#84E01B;color:#14301f;font:700 13px 'Plus Jakarta Sans',system-ui,sans-serif;border:0;align-items:center;justify-content:center;cursor:pointer}
+.lgw{position:relative;display:flex;align-items:center;justify-content:center;min-height:100%;padding:32px;background:radial-gradient(900px 500px at 12% 8%,rgba(132,224,27,.16),transparent 60%),radial-gradient(800px 500px at 92% 96%,rgba(30,58,43,.16),transparent 60%),#EEF2EF}
+.lgp{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(360px,430px) 1fr;gap:28px;width:100%;max-width:1060px;background:#1E3A2B;border-radius:32px;padding:26px;box-shadow:0 30px 70px -20px rgba(30,58,43,.5)}
+.lgp::after{content:"";position:absolute;right:-90px;bottom:-110px;width:300px;height:300px;border-radius:50%;background:rgba(132,224,27,.35);pointer-events:none}
+.lgh{display:none}
+.lgo{flex:none;width:46px;height:46px;border-radius:50%;background:#1E3A2B;color:#84E01B;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px #E6F6D2}
+.lgc{position:relative;z-index:1;background:#fff;border-radius:24px;padding:34px 32px 26px;display:flex;flex-direction:column}
+.lbr{display:flex;align-items:center;gap:14px;margin-bottom:28px}.lbr b{display:block;font-size:14px;letter-spacing:-.01em}.lbr small{color:#6b7280;font-size:11.5px}
+.lgc h2{margin:0 0 6px;font-size:28px;letter-spacing:-.02em}.mt{margin:0 0 24px;color:#6b7280;font-size:13.5px;line-height:1.5}
+.fl{display:block;margin-bottom:16px}.fl>span{display:block;font-size:11px;font-weight:700;color:#4b5563;letter-spacing:.08em}
+.inp{display:flex;align-items:center;gap:10px;height:52px;border:1px solid #e3e8e5;border-radius:14px;padding:0 14px;margin-top:8px;background:#fff;color:#8a948e;box-shadow:0 1px 2px rgba(16,24,40,.05);transition:border-color .15s,box-shadow .15s,color .15s}
+.inp:focus-within{border-color:#84E01B;box-shadow:0 0 0 4px rgba(132,224,27,.22);color:#1E3A2B}
+#fo .inp input{border:0;margin:0;padding:0;height:100%;background:transparent;outline:0;box-shadow:none;font-size:16px;flex:1;min-width:0;color:#111827}
+.eye{border:0;background:none;color:#8a948e;cursor:pointer;padding:4px;display:flex}.eye:hover{color:#1E3A2B}
+.opt{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:#6b7280;margin:-4px 0 18px;gap:8px}
+.opt label{display:flex;align-items:center;gap:8px;cursor:pointer}#fo .opt input{width:16px;height:16px;margin:0;padding:0;accent-color:#1E3A2B}.opt a{color:#1E3A2B;font-weight:600;cursor:pointer}
+.lerr{display:flex;gap:8px;align-items:flex-start;background:#FEE2E2;color:#991b1b;border:1px solid #fecaca;border-radius:12px;padding:10px 14px;font-size:13px;margin-bottom:14px;animation:shk .35s}
+@keyframes shk{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.lbtn{width:100%;height:52px;background:linear-gradient(180deg,#8ee82a,#78d314);color:#14301f;border:0;border-radius:14px;font-weight:700;font-size:15px;font-family:inherit;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:8px;box-shadow:0 8px 18px -6px rgba(120,211,20,.75);transition:transform .15s,filter .15s}.lbtn:hover{transform:translateY(-1px);filter:brightness(.97)}
+.demo{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:16px;font-size:12px;color:#6b7280}
+.demo button{border:1px solid #dbe3de;background:#f6f8f7;border-radius:99px;padding:5px 12px;font-weight:600;font-size:12px;font-family:inherit;color:#1E3A2B;cursor:pointer}
+.ft{margin:auto 0 0;padding-top:22px;text-align:center;color:#9ca3af;font-size:11.5px}
+.lgr{position:relative;z-index:1;color:#fff;display:flex;flex-direction:column;gap:18px;padding:10px 6px 6px}
+.rh{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}.rh h3{margin:0;font-size:22px;max-width:380px;line-height:1.3;letter-spacing:-.015em}
+.chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:6px 12px;font-size:11px;white-space:nowrap}
+.fgd{display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1}
+.fc{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;min-height:132px;transition:.2s}.fc:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
+.fc .ci{width:40px;height:40px;border-radius:12px;background:#84E01B;color:#14301f;margin-bottom:auto}.fc b{font-size:24px;letter-spacing:-.02em}.fc .d{font-size:12.5px;opacity:.75}
+.pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px 18px;font-size:12.5px}
+.mg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mg a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;border-radius:16px;background:#f3f5f4;font-size:12px;text-align:center;cursor:pointer;color:#1E3A2B}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+#ins{position:fixed;z-index:2147483150;top:calc(10px + env(safe-area-inset-top,0px));left:12px;right:12px;background:#fff;border:1px solid #e5e7eb;border-radius:20px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:13px;color:#111827;animation:dn .3s ease}
+#ins .ib{display:flex;gap:12px;align-items:flex-start}#ins b{font-size:14px}#ins p{margin:4px 0 0;color:#4b5563;line-height:1.45}
+#ins .ia{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+@keyframes dn{from{transform:translateY(-120%);opacity:0}to{transform:none;opacity:1}}
+@media(min-width:801px){#ins{left:auto;right:20px;width:390px}}
+@media(max-width:900px){.lgp{grid-template-columns:1fr;max-width:460px}.lgr{display:none}}
+@media(max-width:800px){
+.sb{display:none}.app{display:block}.mn{padding:0 12px 96px}
+.top{position:sticky;top:0;z-index:40;margin:0 -12px 14px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 12px;background:#1E3A2B;color:#fff;flex-wrap:nowrap}
+.top h2{font-size:18px}.top .ud{display:none}.top .av{display:inline-flex}.top .hn{display:block;font-size:11px;opacity:.7}
+.bn{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid #e5e7eb;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));justify-content:space-around}
+.bn a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:500;color:#6b7280;cursor:pointer}
+.bn a i{display:flex;align-items:center;justify-content:center;width:56px;height:30px;border-radius:16px;transition:.2s}
+.bn a.on{color:#1E3A2B;font-weight:700}.bn a.on i{background:#84E01B}
+.fab{display:flex;position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:18px;border:0;background:#84E01B;color:#14301f;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.28);z-index:45}
+.grid{grid-template-columns:1fr 1fr;gap:10px}.fg{grid-template-columns:1fr}.cd{min-height:54px}
+#toast{bottom:92px}#fo input,#fo select,#mod input,#mod select{font-size:16px}
+#mod{align-items:flex-end;padding:0}.mb{border-radius:24px 24px 0 0;max-width:none;animation:up .25s ease;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+.k b{font-size:18px}.ban{padding:14px}
+.lgw{padding:0;align-items:stretch;background:#1E3A2B}
+.lgp{display:flex;flex-direction:column;max-width:none;border-radius:0;padding:0;box-shadow:none;background:#1E3A2B}
+.lgp::after{right:-70px;top:-60px;bottom:auto;width:220px;height:220px}
+.lgh{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff;padding:calc(40px + env(safe-area-inset-top,0px)) 20px 34px;text-align:center}
+.lgh .lgo{width:64px;height:64px;background:#84E01B;color:#14301f;box-shadow:0 0 0 6px rgba(132,224,27,.22)}.lgh b{font-size:20px}.lgh span:last-child{font-size:12.5px;opacity:.75}
+.lgc{border-radius:30px 30px 0 0;flex:1;padding:30px 22px calc(26px + env(safe-area-inset-bottom,0px))}.lbr{display:none}.lgc h2{font-size:24px}
+}
+/* Teks di area gelap: putih atau hijau muda (diperkuat agar tidak ditimpa tema Blogger) */
+#fo .lgr,#fo .lgr h3,#fo .lgr b{color:#fff!important}
+#fo .rh h3 .hl{color:#84E01B!important}
+#fo .fc .d,#fo .chip,#fo .pill{color:#C6F28F!important;opacity:1}
+#fo .fc .ci,#fo .lgh .lgo,#fo .sb h4 .ci{color:#14301f!important}
+#fo .lgh,#fo .lgh b{color:#fff!important}#fo .lgh span:last-child{color:#C6F28F!important;opacity:1}
+#fo .ban h3{color:#fff!important}#fo .ban p{color:#C6F28F!important;opacity:1}
+#fo .sb,#fo .sb h4{color:#fff!important}#fo .sb small{color:#C6F28F!important;opacity:1}
+#fo .sb a{color:#D6F5B5!important}#fo .sb a.on{color:#14301f!important}#fo .sb a:hover:not(.on){color:#fff!important}
+#fo .top h2{color:#111827}#fo .bd{color:#fff!important}#fo .b1,#fo .lbtn{color:#14301f!important}#toast{color:#fff!important}
+@media(max-width:800px){#fo .top,#fo .top h2{color:#fff!important}#fo .top .hn{color:#C6F28F!important;opacity:1}#fo .top .av{color:#14301f!important}}
+#fo .dng{color:#b91c1c!important;border-color:#fecaca}
+#fo .hasl,#mod .hasl,#ins .hasl{background:#fff!important;padding:5px;box-sizing:border-box;overflow:hidden}
+#fo .hasl img,#mod .hasl img,#ins .hasl img{width:100%;height:100%;object-fit:contain;display:block}
+</style>
+<div id="fo"></div><div id="mod" style="display:none"></div><div id="toast"></div><div id="bar"></div><div id="ld"></div>
+<script>
+// KONFIGURASI APLIKASI
+// UBAH IS_PREVIEW KE false JIKA AKAN DI-DEPLOY KE BLOGGER
+const IS_PREVIEW = false; // Set default true untuk Canvas
+const GAS_URL = "https://script.google.com/macros/s/AKfycbyBQ1I87oqPohmHovGIhuU6pta0aSNr-a5FJaTWrRFzwQyidHGaMCPBvX4xzW1MsU0aMQ/exec";
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rp=n=>'Rp'+Math.round(Number(n)||0).toLocaleString('id-ID');
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>{d=d||new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const addDay=n=>{const d=new Date();d.setDate(d.getDate()+n);return ymd(d)};
+const hm=()=>new Date().toTimeString().slice(0,5);
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const METODE=['Cash','Transfer','QRIS','Kartu'];
+const LAYANAN=['Airport Transfer','Tur','Sewa Kendaraan','Reservasi Restoran','Laundry','Lainnya'];
+const IC={
+dash:'<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
+tx:'<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/>',
+bk:'<path d="M3 20a1 1 0 0 1-1-1v-1a1 1 0 0 1 1-1h18a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1Z"/><path d="M20 16a8 8 0 1 0-16 0"/><path d="M12 4v4"/><path d="M10 4h4"/>',
+todo:'<path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/>',
+cal:'<path d="M8 2v4"/><path d="M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/>',
+st:'<line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/>',
+rw:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+set:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>',
+out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>',
+hotel:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/>',
+wallet:'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+cash:'<rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>',
+card:'<rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>',
+qr:'<rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/>',
+clock:'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+alert:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+check:'<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/>',
+chevL:'<path d="m15 18-6-6 6-6"/>',chevR:'<path d="m9 18 6-6-6-6"/>',
+plus:'<path d="M5 12h14"/><path d="M12 5v14"/>',
+send:'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+dl:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
+user:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+lock:'<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+eye:'<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+more:'<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
+arrow:'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+trash:'<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>'};
+const MI={Cash:'cash',Transfer:'st',QRIS:'qr',Kartu:'card'};
+const ic=(n,z)=>'<svg class="ic" width="'+(z||18)+'" height="'+(z||18)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+IC[n]+'</svg>';
+const ALL=[['dash','Dashboard','dash','Beranda'],['tx','Transaksi','tx','Transaksi'],['bk','Booking Concierge','bk','Booking'],['todo','Todo Harian','todo','Todo'],['cal','Kalender','cal','Kalender'],['st','Settlement','st','Settlement'],['rw','Riwayat & Invoice','rw','Riwayat'],['set','Pengaturan','set','Atur']];
+/* ===== LOADING SYSTEM ===== */
+let _pend=0;
+function bar(on){const b=$('#bar');if(on){_pend++;b.style.opacity=1;b.style.width='72%'}else if(--_pend<=0){_pend=0;b.style.width='100%';setTimeout(()=>{b.style.opacity=0;b.style.width='0'},320)}}
+function loader(on,t){if(t)$('#ldt').textContent=t;$('#ld').style.display=on?'flex':'none'}
+const RM={'Front Office':['dash','tx','bk','todo','cal','st','rw'],'Concierge':['dash','bk','todo','cal']};
+let S={token:'',user:null,view:'dash',data:null,cal:new Date(),sd:null,day:null};
+
+/* ===== PWA ===== */
+let DP=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();DP=e;hideIns();setTimeout(offerInstall,900);if(S.data)render()});
+addEventListener('appinstalled',()=>{DP=null;hideIns();toast('Aplikasi berhasil dipasang')});
+async function installApp(){if(!DP)return;DP.prompt();await DP.userChoice;DP=null;if(S.data)render()}
+/* Permintaan pasang aplikasi saat dibuka (Android, desktop Chrome/Edge, petunjuk untuk iOS) */
+const HOSTED=()=>!!document.querySelector('link[rel=manifest][href="manifest.webmanifest"]');
+const isStd=()=>(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+const UA=navigator.userAgent||'',isIOS=/iphone|ipad|ipod/i.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),isMob=isIOS||/android/i.test(UA);
+function hideIns(){const d=document.getElementById('ins');if(d)d.remove()}
+function skipInstall(){try{localStorage.setItem('fo_ins_skip',Date.now())}catch(e){}hideIns()}
+async function doInstall(){hideIns();if(!DP)return;DP.prompt();const r=await DP.userChoice;DP=null;if(r.outcome!=='accepted')skipInstall();if(S.data)render()}
+function offerInstall(){
+ if(isStd()||location.protocol.indexOf('http')!==0||document.getElementById('ins'))return;
+ if(!DP&&!HOSTED())return;
+ let t=0;try{t=+localStorage.getItem('fo_ins_skip')||0}catch(e){}
+ if(Date.now()-t<3*864e5)return;
+ const where=isMob?'layar utama':'Start Menu / desktop';let body,act='';
+ if(DP){body='Pasang aplikasi agar bisa dibuka dari '+where+', tampil layar penuh, dan lebih cepat.';act='<button class="b1" onclick="doInstall()">Pasang Sekarang</button>'}
+ else if(isIOS)body='Di Safari, ketuk tombol <b>Bagikan</b> lalu pilih <b>Tambah ke Layar Utama</b> agar aplikasi bisa dibuka seperti aplikasi biasa.';
+ else body='Buka menu browser (titik tiga) lalu pilih <b>Instal aplikasi</b> atau <b>Tambahkan ke layar utama</b>. Di komputer, klik ikon Install di address bar.';
+ const d=document.createElement('div');d.id='ins';
+ d.innerHTML='<div class="ib">'+mark('ci',22,'width:40px;height:40px;background:#1E3A2B;color:#84E01B;flex:none')+'<div><b>Pasang aplikasi FO Concierge</b><p>'+body+'</p></div></div><div class="ia"><button class="b2" onclick="skipInstall()">Nanti</button>'+act+'</div>';
+ document.body.appendChild(d)}
+addEventListener('offline',()=>toast('Anda offline. Data tidak dapat dimuat atau disimpan.',1));
+addEventListener('online',()=>{toast('Kembali online');if(S.user)load()});
+const waText=s=>'*SETTLEMENT '+String(S.data.config.hotel_nama).toUpperCase()+'*\nTanggal: '+s.tanggal+'\nInvoice: '+s.invoice_no+'\n\nCash: '+rp(s.total_cash)+'\nTransfer: '+rp(s.total_transfer)+'\nQRIS: '+rp(s.total_qris)+'\nKartu: '+rp(s.total_kartu)+'\n*Total: '+rp(s.total_semua)+'*\n\nCash disetor: '+rp(s.cash_disetor)+'\nSelisih: '+rp(s.selisih)+'\nCatatan: '+(s.catatan||'-');
+async function resendWa(id){const r=await api('resendWa',{id:id},'Mengirim laporan WA...');toast(r.ok?'WA: '+r.wa_status:r.msg,!r.ok);if(r.ok)load()}
+
+/* ===== BRAND / LOGO ===== */
+let BR={name:'',logo:''};try{BR={name:localStorage.getItem('fo_name')||'',logo:localStorage.getItem('fo_logo')||''}}catch(e){}
+const mark=(cls,z,st)=>'<span class="'+cls+(BR.logo?' hasl':'')+'"'+(st?' style="'+st+'"':'')+'>'+(BR.logo?'<img src="'+BR.logo+'" alt="Logo">':ic('hotel',z))+'</span>';
+function setBrand(n,l){BR={name:n||'',logo:l||''};try{localStorage.setItem('fo_name',BR.name);localStorage.setItem('fo_logo',BR.logo)}catch(e){}}
+async function loadBrand(){const r=await api('publicInfo');if(r&&r.ok){setBrand(r.hotel_nama,r.logo);if(!S.user)render()}}
+function resizeLogo(file){return new Promise((ok,no)=>{const fr=new FileReader();fr.onerror=()=>no(new Error('Gagal membaca file'));fr.onload=()=>{const im=new Image();im.onerror=()=>no(new Error('File bukan gambar yang valid'));im.onload=()=>{
+ for(const t of [[256,'image/png'],[192,'image/png'],[256,'image/webp',.85],[200,'image/webp',.7],[160,'image/jpeg',.8],[120,'image/jpeg',.7]]){const k=Math.min(1,t[0]/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));const g=c.getContext('2d');if(t[1]==='image/jpeg'){g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height)}g.drawImage(im,0,0,c.width,c.height);const u=c.toDataURL(t[1],t[2]);if(u.indexOf('data:'+t[1])===0&&u.length<42000)return ok(u)}
+ no(new Error('Gambar terlalu kompleks. Gunakan logo yang lebih sederhana.'))};im.src=fr.result};fr.readAsDataURL(file)})}
+async function pickLogo(inp){const f=inp.files[0];if(!f)return;if(f.size>5*1024*1024){inp.value='';return toast('Ukuran file maksimal 5 MB',1)}
+ try{const u=await resizeLogo(f),r=await api('saveLogo',{logo:u},'Menyimpan logo...');if(!r.ok)return toast(r.msg,1);toast('Logo diperbarui');load()}catch(e){toast(e.message,1)}inp.value=''}
+async function delLogo(){if(!confirm('Hapus logo perusahaan?'))return;const r=await api('saveLogo',{logo:''});toast(r.ok?'Logo dihapus':r.msg,!r.ok);if(r.ok)load()}
+function changePw(){form('Ubah Password',[['o','Password lama','password'],['n','Password baru (min. 6 karakter)','password'],['k','Ulangi password baru','password']],async o=>{
+ if(!o.o||!o.n)return toast('Semua kolom wajib diisi',1);if(o.n.length<6)return toast('Password baru minimal 6 karakter',1);if(o.n!==o.k)return toast('Konfirmasi password tidak sama',1);
+ const r=await api('changePassword',{oldPassword:o.o,newPassword:o.n});toast(r.ok?'Password berhasil diubah':r.msg,!r.ok);if(r.ok)closeM()})}
+
+/* ===== DATA DUMMY (MODE PREVIEW) ===== */
+const M={
+ users:[{username:'admin',password:'edudigital',nama:'Admin',role:'Admin'},{username:'frontoffice',password:'edudigital',nama:'Sari (Front Office)',role:'Front Office'},{username:'concierge',password:'edudigital',nama:'Rudi (Concierge)',role:'Concierge'}],
+ config:{hotel_nama:'Hotel Contoh',wa_target:'',wa_token:'',calendar_id:''},
+ transaksi:[
+  {id:'T1',tanggal:ymd(),jam:'08:15',departemen:'Front Office',kategori:'Early Check-in',deskripsi:'Kamar 201',nama_tamu:'Budi',no_kamar:'201',jumlah:150000,metode_bayar:'Cash',booking_id:'',dibuat_oleh:'frontoffice',settlement_id:'',status:'Belum Settle'},
+  {id:'T2',tanggal:ymd(),jam:'09:30',departemen:'Concierge',kategori:'Airport Transfer',deskripsi:'CGK - Hotel',nama_tamu:'Mr. Tan',no_kamar:'305',jumlah:450000,metode_bayar:'QRIS',booking_id:'B1',dibuat_oleh:'concierge',settlement_id:'',status:'Belum Settle'},
+  {id:'T3',tanggal:addDay(-1),jam:'17:00',departemen:'Front Office',kategori:'Laundry',deskripsi:'Express',nama_tamu:'Ani',no_kamar:'110',jumlah:85000,metode_bayar:'Cash',booking_id:'',dibuat_oleh:'frontoffice',settlement_id:'S1',status:'Settled'}],
+ booking:[
+  {id:'B1',tanggal_input:ymd(),tanggal_layanan:addDay(1),jam:'06:00',jenis_layanan:'Airport Transfer',nama_tamu:'Mr. Tan',no_kamar:'305',no_hp:'08123456789',detail:'Flight GA123 - ke bandara',harga:450000,status_bayar:'Lunas',metode_bayar:'QRIS',status_tugas:'Belum',catatan:''},
+  {id:'B2',tanggal_input:addDay(-1),tanggal_layanan:ymd(),jam:'10:00',jenis_layanan:'Tur',nama_tamu:'Ibu Dewi',no_kamar:'402',no_hp:'',detail:'Tur kota half day',harga:600000,status_bayar:'Belum',metode_bayar:'Cash',status_tugas:'Belum',catatan:''}],
+ todo:[{id:'D1',booking_id:'B1',tanggal:addDay(1),judul:'Airport Transfer - Mr. Tan (06:00)',status:'Belum'},{id:'D2',booking_id:'B2',tanggal:ymd(),judul:'Tur - Ibu Dewi (10:00)',status:'Belum'}],
+ settlement:[{id:'S1',tanggal:addDay(-1),total_cash:85000,total_transfer:0,total_qris:0,total_kartu:0,total_semua:85000,cash_disetor:85000,selisih:0,catatan:'',invoice_no:'INV-'+addDay(-1).replace(/-/g,'')+'-01',invoice_url:'',wa_status:'Preview',dibuat_oleh:'frontoffice'}]
+};
+function mock(a,p){
+ const d=M,cu=d.users.find(x=>x.username===p.user);
+ const mkTx=(b,u)=>({id:uid('T'),tanggal:ymd(),jam:hm(),departemen:'Concierge',kategori:b.jenis_layanan,deskripsi:b.detail,nama_tamu:b.nama_tamu,no_kamar:b.no_kamar,jumlah:Number(b.harga),metode_bayar:b.metode_bayar,booking_id:b.id,dibuat_oleh:u,settlement_id:'',status:'Belum Settle'});
+ if(a==='login'){const u=d.users.find(x=>x.username===p.username&&x.password===p.password);return u?{ok:true,token:'preview',user:{username:u.username,nama:u.nama,role:u.role}}:{ok:false,msg:'Username atau password salah'}}
+ switch(a){
+ case'getAll':return{ok:true,transaksi:cu.role==='Concierge'?[]:d.transaksi,booking:d.booking,todo:d.todo,settlement:cu.role==='Concierge'?[]:d.settlement,users:d.users.map(x=>({username:x.username,nama:x.nama,role:x.role})),config:d.config};
+ case'addTransaksi':d.transaksi.push(Object.assign({id:uid('T'),dibuat_oleh:p.user,settlement_id:'',status:'Belum Settle',booking_id:''},p.data));return{ok:true};
+ case'addBooking':{const b=Object.assign({id:uid('B'),tanggal_input:ymd(),status_tugas:'Belum'},p.data);d.booking.push(b);d.todo.push({id:uid('D'),booking_id:b.id,tanggal:b.tanggal_layanan,judul:b.jenis_layanan+' - '+b.nama_tamu+' ('+b.jam+')',status:'Belum'});if(b.status_bayar==='Lunas')d.transaksi.push(mkTx(b,p.user));return{ok:true}}
+ case'doneTodo':{const t=d.todo.find(x=>x.id===p.id);if(t){t.status='Selesai';const b=d.booking.find(x=>x.id===t.booking_id);if(b)b.status_tugas='Selesai'}return{ok:true}}
+ case'settle':{const rows=d.transaksi.filter(x=>x.status==='Belum Settle'&&x.tanggal<=p.tanggal);if(!rows.length)return{ok:false,msg:'Tidak ada transaksi yang perlu di-settle'};
+  const by=m=>rows.filter(x=>x.metode_bayar===m).reduce((s,x)=>s+Number(x.jumlah),0),n=d.settlement.filter(x=>x.tanggal===p.tanggal).length+1;
+  const s={id:uid('S'),tanggal:p.tanggal,total_cash:by('Cash'),total_transfer:by('Transfer'),total_qris:by('QRIS'),total_kartu:by('Kartu'),cash_disetor:Number(p.cash_disetor)||0,catatan:p.catatan||'',invoice_no:'INV-'+p.tanggal.replace(/-/g,'')+'-'+pad(n),invoice_url:'',wa_status:'Preview (WA tidak dikirim)',dibuat_oleh:p.user};
+  s.total_semua=s.total_cash+s.total_transfer+s.total_qris+s.total_kartu;s.selisih=s.cash_disetor-s.total_cash;
+  rows.forEach(x=>{x.status='Settled';x.settlement_id=s.id});d.settlement.push(s);return{ok:true,settlement:s}}
+ case'saveUser':{if(p.data.password&&p.data.password.length<6)return{ok:false,msg:'Password minimal 6 karakter'};const u=d.users.find(x=>x.username===p.data.username);if(u){u.nama=p.data.nama;u.role=p.data.role;if(p.data.password)u.password=p.data.password}else d.users.push(p.data);return{ok:true}}
+ case'resendWa':{const x=d.settlement.find(y=>y.id===p.id);if(!x)return{ok:false,msg:'Settlement tidak ditemukan'};x.wa_status='Preview (WA tidak dikirim)';return{ok:true,wa_status:x.wa_status}}
+ case'publicInfo':return{ok:true,hotel_nama:d.config.hotel_nama,logo:d.config.logo||''};
+ case'saveLogo':d.config.logo=p.logo;return{ok:true};
+ case'changePassword':{const x=d.users.find(y=>y.username===p.user);if(!x||x.password!==p.oldPassword)return{ok:false,msg:'Password lama salah'};if(String(p.newPassword).length<6)return{ok:false,msg:'Password baru minimal 6 karakter'};if(p.newPassword===p.oldPassword)return{ok:false,msg:'Password baru harus berbeda dari yang lama'};x.password=p.newPassword;return{ok:true}}
+ case'resetPassword':{const x=d.users.find(y=>y.username===p.username);if(!x)return{ok:false,msg:'Pengguna tidak ditemukan'};if(String(p.password).length<6)return{ok:false,msg:'Password minimal 6 karakter'};x.password=p.password;return{ok:true}}
+ case'deleteUser':{const k=d.users.findIndex(y=>y.username===p.username);if(k<0)return{ok:false,msg:'Pengguna tidak ditemukan'};if(d.users[k].role==='Admin'||p.username===p.user)return{ok:false,msg:'Akun Admin tidak dapat dihapus'};d.users.splice(k,1);return{ok:true}}
+ case'saveConfig':Object.assign(d.config,p.data);return{ok:true};
+ }
+ return{ok:false,msg:'Aksi tidak dikenal'};
+}
+
+/* ===== API ===== */
+async function api(a,p,msg){p=p||{};p.user=S.user&&S.user.username;bar(1);if(msg)loader(1,msg);
+ try{if(!IS_PREVIEW&&!navigator.onLine)return{ok:false,msg:'Tidak ada koneksi internet'};if(IS_PREVIEW){await new Promise(r=>setTimeout(r,550));return mock(a,p)}
+  const r=await fetch(GAS_URL,{method:'POST',body:JSON.stringify(Object.assign({action:a,token:S.token},p))}),j=await r.json();if(j&&j.ok===false&&j.msg==='Aksi tidak dikenal')j.msg='Server belum diperbarui. Di Apps Script pilih Deploy > Manage deployments > Edit > New version > Deploy.';return j;
+ }catch(e){return{ok:false,msg:'Koneksi gagal: '+e.message}}finally{bar(0);if(msg)loader(0)}}
+function toast(m,er){const t=$('#toast');t.textContent=m;t.className=er?'er':'';t.style.display='block';clearTimeout(window._tt);window._tt=setTimeout(()=>t.style.display='none',3800)}
+function closeM(){$('#mod').style.display='none'}
+function form(title,fs,cb){window._cb=cb;window._fs=fs;
+ $('#mod').innerHTML='<div class="mb"><h3>'+title+'</h3><div class="fg">'+fs.map(f=>{const id=f[0],l=f[1],t=f[2],o=f[3],v=f[4];let i;
+  if(t==='select')i='<select id="f_'+id+'">'+o.map(x=>'<option'+(x==v?' selected':'')+'>'+x+'</option>').join('')+'</select>';
+  else i='<input id="f_'+id+'" type="'+t+'" value="'+esc(v||'')+'">';
+  return'<label>'+l+i+'</label>'}).join('')+'</div><div class="ra"><button class="b2" onclick="closeM()">Batal</button><button class="b1" onclick="submitF()">Simpan</button></div></div>';
+ $('#mod').style.display='flex'}
+async function submitF(){const o={},b=$('#mod .b1');window._fs.forEach(f=>o[f[0]]=$('#f_'+f[0]).value.trim());b.classList.add('bs');try{await window._cb(o)}finally{b.classList.remove('bs')}}
+
+/* ===== AUTH & LOAD ===== */
+function loginHtml(){
+ const fc=[['Harian','Settlement per hari','st'],['Otomatis','Todo dari booking','todo'],['Sinkron','Google Calendar','cal'],['Langsung','Laporan WA saat settlement','send']];
+ let ru='';try{ru=localStorage.getItem('fo_user')||''}catch(e){}
+ return'<div class="lgw"><div class="lgp"><div class="lgh">'+mark('lgo',30)+'<b>'+esc(BR.name||'Front Office & Concierge')+'</b><span>Pembukuan & settlement harian</span></div>'+
+ '<div class="lgc"><div class="lbr">'+mark('lgo',22)+'<div><b>'+esc(BR.name||'Front Office & Concierge')+'</b><small>Pembukuan & settlement harian</small></div></div>'+
+ '<h2>Selamat datang kembali</h2><p class="mt">Masuk untuk mengelola transaksi, booking, todo, dan settlement harian.</p>'+
+ '<label class="fl" for="lu"><span>USERNAME</span><div class="inp">'+ic('user',18)+'<input id="lu" value="'+esc(ru)+'" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Masukkan username" onkeydown="if(event.key===\'Enter\')$(\'#lp\').focus()"></div></label>'+
+ '<label class="fl" for="lp"><span>PASSWORD</span><div class="inp">'+ic('lock',18)+'<input id="lp" type="password" autocomplete="current-password" placeholder="Masukkan password" onkeydown="if(event.key===\'Enter\')login()"><button type="button" class="eye" aria-label="Tampilkan password" onclick="togglePw()">'+ic('eye',18)+'</button></div></label>'+
+ '<div class="opt"><label><input type="checkbox" id="lr"'+(ru?' checked':'')+'> Ingat username</label><a onclick="toast(\'Hubungi admin untuk mengatur ulang password\')">Lupa password?</a></div>'+
+ '<div id="lerr" class="lerr" style="display:none"></div><button class="lbtn" id="lbtn" onclick="login()"><span id="lbt">Masuk</span>'+ic('arrow',18)+'</button>'+
+ (IS_PREVIEW?'<div class="demo"><span>Akun demo:</span><button onclick="fillDemo(\'admin\')">Admin</button><button onclick="fillDemo(\'frontoffice\')">Front Office</button><button onclick="fillDemo(\'concierge\')">Concierge</button></div>':'')+
+ '<p class="ft">Sesi login aman · Data tersimpan di Google Sheets Anda</p></div>'+
+ '<div class="lgr"><div class="rh"><h3>Pusat kendali harian untuk operasional <span class="hl">front office & concierge</span>.</h3><span class="chip">Google Sheets database</span></div><div class="fgd">'+
+ fc.map(f=>'<div class="fc"><span class="ci">'+ic(f[2],20)+'</span><b>'+f[0]+'</b><span class="d">'+f[1]+'</span></div>').join('')+
+ '</div><div class="pill">Transaksi, booking, todo, kalender, settlement, dan laporan WA.</div></div></div></div>'}
+function togglePw(){const i=$('#lp');i.type=i.type==='password'?'text':'password'}
+function fillDemo(u){$('#lu').value=u;$('#lp').value='edudigital';$('#lp').focus()}
+async function login(){const b=$('#lbtn'),e=$('#lerr'),t=$('#lbt'),u=$('#lu').value.trim(),pw=$('#lp').value;e.style.display='none';
+ const fail=m=>{e.innerHTML=ic('alert',16)+'<span>'+esc(m)+'</span>';e.style.animation='none';void e.offsetWidth;e.style.animation='';e.style.display='flex'};
+ if(!u||!pw)return fail('Username dan password wajib diisi.');
+ b.classList.add('bs');t.textContent='Memverifikasi...';const r=await api('login',{username:u,password:pw});b.classList.remove('bs');t.textContent='Masuk';
+ if(!r.ok)return fail(r.msg);
+ try{if($('#lr').checked)localStorage.setItem('fo_user',u);else localStorage.removeItem('fo_user')}catch(x){}
+ S.token=r.token;S.user=r.user;S.view=ALL.some(m=>m[0]===location.hash.slice(1))?location.hash.slice(1):'dash';S.data=null;render();await load()}
+async function load(){const r=await api('getAll');if(!r.ok){toast(r.msg,1);if(/sesi/i.test(r.msg))logout();return}S.data=r;setBrand(r.config.hotel_nama,r.config.logo);render()}
+function logout(){S.user=null;S.token='';S.data=null;render()}
+function go(v){S.view=v;render()}
+
+/* ===== VIEWS ===== */
+const txRows=rows=>rows.slice().sort((a,b)=>(b.tanggal+b.jam).localeCompare(a.tanggal+a.jam));
+const txTable=rows=>'<table><tr><th>Tanggal</th><th>Jam</th><th>Dept</th><th>Kategori</th><th>Tamu</th><th>Kamar</th><th>Metode</th><th>Jumlah</th><th>Status</th></tr>'+txRows(rows).map(x=>'<tr><td>'+x.tanggal+'</td><td>'+esc(x.jam)+'</td><td>'+esc(x.departemen)+'</td><td>'+esc(x.kategori)+'</td><td>'+esc(x.nama_tamu)+'</td><td>'+esc(x.no_kamar)+'</td><td>'+esc(x.metode_bayar)+'</td><td>'+rp(x.jumlah)+'</td><td><span class="tag '+(x.status==='Settled'?'g':'')+'">'+esc(x.status)+'</span></td></tr>').join('')+'</table>';
+const todoRow=x=>{const t=ymd(),lb=x.status==='Selesai'?'<span class="tag g">Selesai</span>':(x.tanggal<t?'<span class="tag r">Terlewat</span> ':(x.tanggal===t?'<span class="tag">Hari ini</span> ':''))+(x.status==='Selesai'?'':'<button class="b1" onclick="doneT(\''+x.id+'\')">Selesai</button>');return'<tr><td>'+x.tanggal+'</td><td>'+esc(x.judul)+'</td><td>'+lb+'</td></tr>'};
+const V={
+dash(){const D=S.data,t=ymd(),R=S.user.role,pend=D.transaksi.filter(x=>x.status==='Belum Settle'),sm=a=>a.reduce((s,x)=>s+Number(x.jumlah),0),hari=D.transaksi.filter(x=>x.tanggal===t),todoH=D.todo.filter(x=>x.status!=='Selesai'&&x.tanggal<=t),old=pend.filter(x=>x.tanggal<t),last=D.settlement[D.settlement.length-1];
+ let k=[['Todo Hari Ini',todoH.length,'todo'],['Booking Hari Ini',D.booking.filter(x=>x.tanggal_layanan===t).length,'bk'],['Booking Besok',D.booking.filter(x=>x.tanggal_layanan===addDay(1)).length,'cal']];
+ if(R!=='Concierge')k=[['Transaksi Hari Ini',hari.length,'tx'],['Pendapatan Hari Ini',rp(sm(hari)),'wallet'],['Cash Belum Disetor',rp(sm(pend.filter(x=>x.metode_bayar==='Cash'))),'cash'],['Non-Cash Belum Settle',rp(sm(pend.filter(x=>x.metode_bayar!=='Cash'))),'card'],['Transaksi Belum Settle',pend.length,'clock'],['Setoran Terakhir',last?rp(last.cash_disetor):'-','st']].concat(k);
+ return'<div class="ban"><div><h3>Halo, '+esc(S.user.nama)+'</h3><p>'+esc(D.config.hotel_nama)+' · '+t+'</p></div><div>'+(R!=='Concierge'?'<button class="bd" style="background:#2f5a43" onclick="addTx()">'+ic('plus',16)+' Transaksi</button><button class="bd" style="background:#2f5a43" onclick="go(\'st\')">'+ic('st',16)+' Settlement</button>':'')+'<button class="b1" onclick="addBk()">'+ic('plus',16)+' Booking</button></div></div>'+(old.length?'<div class="warn al">'+ic('alert',18)+'<span>'+old.length+' transaksi dari hari sebelumnya belum di-settle. Segera lakukan settlement.</span></div>':'')+'<div class="grid">'+k.map(x=>'<div class="k"><p>'+x[0]+'<span class="ci">'+ic(x[2],16)+'</span></p><b>'+x[1]+'</b></div>').join('')+'</div><div class="card"><h3>Todo Hari Ini</h3>'+(todoH.length?'<table>'+todoH.map(todoRow).join('')+'</table>':'Tidak ada tugas hari ini.')+'</div>'},
+tx(){return'<p><button class="b1" onclick="addTx()">'+ic('plus',16)+' Transaksi Baru</button></p><div class="card">'+(S.data.transaksi.length?txTable(S.data.transaksi.slice(-80)):'Belum ada transaksi.')+'</div>'},
+bk(){const B=S.data.booking.slice().sort((a,b)=>b.tanggal_layanan.localeCompare(a.tanggal_layanan));return'<p><button class="b1" onclick="addBk()">'+ic('plus',16)+' Booking Baru</button></p><div class="card"><table><tr><th>Tgl Layanan</th><th>Jam</th><th>Layanan</th><th>Tamu</th><th>Kamar</th><th>Detail</th><th>Harga</th><th>Bayar</th><th>Tugas</th></tr>'+B.map(x=>'<tr><td>'+x.tanggal_layanan+'</td><td>'+esc(x.jam)+'</td><td>'+esc(x.jenis_layanan)+'</td><td>'+esc(x.nama_tamu)+'</td><td>'+esc(x.no_kamar)+'</td><td>'+esc(x.detail)+'</td><td>'+rp(x.harga)+'</td><td><span class="tag '+(x.status_bayar==='Lunas'?'g':'r')+'">'+esc(x.status_bayar)+'</span></td><td><span class="tag '+(x.status_tugas==='Selesai'?'g':'')+'">'+esc(x.status_tugas)+'</span></td></tr>').join('')+'</table></div>'},
+todo(){const T=S.data.todo.slice().sort((a,b)=>a.tanggal.localeCompare(b.tanggal)),open=T.filter(x=>x.status!=='Selesai'),done=T.filter(x=>x.status==='Selesai').slice(-10);return'<div class="card"><h3>Belum Selesai</h3>'+(open.length?'<table>'+open.map(todoRow).join('')+'</table>':'Semua tugas selesai.')+'</div><div class="card"><h3>Selesai Terakhir</h3>'+(done.length?'<table>'+done.map(todoRow).join('')+'</table>':'-')+'</div>'},
+cal(){const c=S.cal,y=c.getFullYear(),m=c.getMonth(),f=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();let h=['Min','Sen','Sel','Rab','Kam','Jum','Sab'].map(x=>'<div class="cd hd">'+x+'</div>').join('');
+ for(let i=0;i<f;i++)h+='<div class="cd e"></div>';
+ for(let d=1;d<=n;d++){const ds=y+'-'+pad(m+1)+'-'+pad(d),bs=S.data.booking.filter(b=>b.tanggal_layanan===ds);h+='<div class="cd'+(ds===ymd()?' td':'')+'" onclick="S.day=\''+ds+'\';render()"><b>'+d+'</b>'+bs.slice(0,2).map(b=>'<i>'+esc(b.jam)+' '+esc(b.jenis_layanan)+'</i>').join('')+(bs.length>2?'<i>+'+(bs.length-2)+' lagi</i>':'')+'</div>'}
+ const dl=S.day?S.data.booking.filter(b=>b.tanggal_layanan===S.day):[];
+ return'<div class="card"><div class="top"><button class="b2" onclick="S.cal=new Date(S.cal.getFullYear(),S.cal.getMonth()-1,1);render()">'+ic('chevL')+'</button><h3 style="margin:0">'+c.toLocaleDateString('id-ID',{month:'long',year:'numeric'})+'</h3><button class="b2" onclick="S.cal=new Date(S.cal.getFullYear(),S.cal.getMonth()+1,1);render()">'+ic('chevR')+'</button></div><div class="cal">'+h+'</div><p style="color:#6b7280;font-size:12px">Setiap booking otomatis masuk ke Google Calendar.</p></div>'+(S.day?'<div class="card"><h3>Agenda '+S.day+'</h3>'+(dl.length?'<table>'+dl.map(b=>'<tr><td>'+esc(b.jam)+'</td><td>'+esc(b.jenis_layanan)+'</td><td>'+esc(b.nama_tamu)+'</td><td>'+esc(b.detail)+'</td></tr>').join('')+'</table>':'Tidak ada agenda.')+'</div>':'')},
+st(){const t=S.sd||ymd(),rows=S.data.transaksi.filter(x=>x.status==='Belum Settle'&&x.tanggal<=t),by=m=>rows.filter(x=>x.metode_bayar===m).reduce((s,x)=>s+Number(x.jumlah),0),tot=METODE.reduce((s,m)=>s+by(m),0);
+ return'<div class="card"><label>Tanggal settlement<input type="date" value="'+t+'" max="'+ymd()+'" onchange="S.sd=this.value;render()"></label></div><div class="grid">'+METODE.map(m=>'<div class="k"><p>'+m+'<span class="ci">'+ic(MI[m],16)+'</span></p><b>'+rp(by(m))+'</b></div>').join('')+'</div>'+(rows.length?'<div class="card"><h3>'+rows.length+' transaksi akan di-settle · Total '+rp(tot)+'</h3>'+txTable(rows)+'<div class="fg" style="margin-top:12px"><label>Cash yang disetor (Rp)<input type="number" id="cd" value="'+by('Cash')+'" oninput="selisih('+by('Cash')+')"></label><label>Selisih<input id="sel" value="Rp0" readonly></label><label style="grid-column:1/-1">Catatan<input id="cn"></label></div><p><button class="b1" onclick="doSettle()">Settlement & Kirim Laporan WA</button></p></div>':'<div class="card al">'+ic('check',18)+' Tidak ada transaksi yang menunggu settlement sampai tanggal ini.</div>')},
+rw(){const L=S.data.settlement.slice().reverse();return'<div class="card"><table><tr><th>Tanggal</th><th>Invoice</th><th>Total</th><th>Cash Disetor</th><th>Selisih</th><th>WA</th><th></th></tr>'+L.map(s=>'<tr><td>'+s.tanggal+'</td><td>'+esc(s.invoice_no)+'</td><td>'+rp(s.total_semua)+'</td><td>'+rp(s.cash_disetor)+'</td><td><span class="tag '+(Number(s.selisih)===0?'g':'r')+'">'+rp(s.selisih)+'</span></td><td>'+esc(s.wa_status)+'</td><td><button class="b2" onclick="openInv(\''+s.id+'\')">Invoice</button>'+(s.invoice_url?' <a href="'+esc(s.invoice_url)+'" target="_blank">PDF</a>':'')+' <button class="b2" onclick="resendWa(\''+s.id+'\')">'+ic('send',14)+' Kirim WA</button></td></tr>').join('')+'</table>'+(L.length?'':'Belum ada settlement.')+'</div>'},
+set(){const c=S.data.config;return'<div class="card"><h3>Akun Saya</h3><p style="margin:0 0 10px;color:#6b7280">Masuk sebagai <b>'+esc(S.user.nama)+'</b> ('+S.user.role+')</p><button class="b2" onclick="changePw()">'+ic('lock',14)+' Ubah Password</button></div><div class="card"><h3>Logo Perusahaan</h3><div class="al" style="gap:16px;flex-wrap:wrap">'+mark('lgo',30,'width:72px;height:72px')+'<div><button class="b1" onclick="$(\'#lf\').click()">'+ic('plus',16)+' Pilih Logo</button>'+(BR.logo?'<button class="b2 dng" onclick="delLogo()">'+ic('trash',14)+' Hapus Logo</button>':'')+'<p style="margin:6px 0 0;color:#6b7280;font-size:12px">PNG, JPG, atau WEBP. Otomatis diperkecil agar muat di Google Sheets. Logo tampil di login, menu, dan invoice.</p></div></div><input type="file" id="lf" accept="image/png,image/jpeg,image/webp" style="display:none" onchange="pickLogo(this)"></div><div class="card"><h3>Konfigurasi</h3><div class="fg">'+[['hotel_nama','Nama Hotel / Properti'],['wa_target','Nomor / Grup WA tujuan (62xxx)'],['wa_token','Token Fonnte'],['calendar_id','ID Google Calendar (kosong = default)']].map(f=>'<label>'+f[1]+'<input id="c_'+f[0]+'" value="'+esc(c[f[0]])+'"></label>').join('')+'</div><p><button class="b1" onclick="saveCfg()">Simpan Konfigurasi</button></p></div><div class="card"><h3>Pengguna</h3><table><tr><th>Username</th><th>Nama</th><th>Role</th><th>Aksi</th></tr>'+S.data.users.map((u,i)=>'<tr><td>'+esc(u.username)+'</td><td>'+esc(u.nama)+'</td><td>'+esc(u.role)+'</td><td><button class="b2" onclick="resetPw('+i+')">'+ic('lock',14)+' Reset Password</button>'+(u.role==='Admin'?'':' <button class="b2 dng" onclick="delUser('+i+')">'+ic('trash',14)+' Hapus</button>')+'</td></tr>').join('')+'</table><p><button class="b2" onclick="addUser()">+ Tambah / Ubah Pengguna</button></p></div>'}
+};
+function render(){
+ if(!S.user){$('#fo').innerHTML=loginHtml();setTimeout(()=>{const a=$('#lu'),b=$('#lp');if(a&&window.innerWidth>800)(a.value?b:a).focus()},60);return}
+ if(!S.data){$('#fo').innerHTML='<div class="app"><div class="sb"></div><div class="mn"><div class="sk" style="height:84px;margin-bottom:16px"></div><div class="grid">'+Array(8).fill('<div class="sk" style="height:96px"></div>').join('')+'</div><div class="sk" style="height:180px"></div></div></div>';return}
+ const ids=RM[S.user.role],mn=ids?ALL.filter(m=>ids.includes(m[0])):ALL,cur=ALL.find(m=>m[0]===S.view),
+  pri=mn.length>5?mn.slice(0,4):mn,more=mn.length>5?mn.slice(4):[],hn=esc(S.data.config.hotel_nama||'Front Office'),
+  ini=S.user.nama.replace(/[^A-Za-z\s]/g,'').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'U';
+ $('#fo').innerHTML='<div class="app"><div class="sb"><h4>'+mark('ci',18,'background:#84E01B;color:#14301f')+'<span>'+hn+'<small>Pembukuan FO & Concierge</small></span></h4>'+
+ mn.map(m=>'<a class="'+(m[0]===S.view?'on':'')+'" onclick="go(\''+m[0]+'\')">'+ic(m[2])+'<span>'+m[1]+'</span></a>').join('')+
+ (DP?'<a onclick="installApp()">'+ic('dl')+'<span>Pasang App</span></a>':'')+'<a onclick="changePw()">'+ic('lock')+'<span>Ubah Password</span></a><a onclick="logout()" style="margin-top:4px;opacity:.8">'+ic('out')+'<span>Keluar</span></a></div>'+
+ '<div class="mn"><div class="top"><div><h2>'+cur[1]+'</h2><small class="hn">'+hn+'</small></div><span class="ud">'+esc(S.user.nama)+' · '+S.user.role+(IS_PREVIEW?' · <b>PREVIEW</b>':'')+'</span><button class="av" onclick="userMenu()">'+ini+'</button></div>'+V[S.view]()+'</div>'+
+ '<nav class="bn">'+pri.map(m=>'<a class="'+(m[0]===S.view?'on':'')+'" onclick="go(\''+m[0]+'\')"><i>'+ic(m[2],22)+'</i><span>'+m[3]+'</span></a>').join('')+
+ (more.length?'<a class="'+(more.some(m=>m[0]===S.view)?'on':'')+'" onclick="moreMenu()"><i>'+ic('more',22)+'</i><span>Lainnya</span></a>':'')+'</nav>'+
+ ((S.view==='bk'||S.view==='tx')?'<button class="fab" onclick="'+(S.view==='tx'?'addTx':'addBk')+'()">'+ic('plus',26)+'</button>':'')+'</div>'}
+function sheet(h){$('#mod').innerHTML='<div class="mb">'+h+'</div>';$('#mod').style.display='flex'}
+function moreMenu(){const ids=RM[S.user.role],mn=ids?ALL.filter(m=>ids.includes(m[0])):ALL,more=mn.length>5?mn.slice(4):[];
+ sheet('<h3>Menu lainnya</h3><div class="mg">'+more.map(m=>'<a onclick="closeM();go(\''+m[0]+'\')">'+ic(m[2],24)+'<span>'+m[1]+'</span></a>').join('')+'</div>')}
+function userMenu(){sheet('<h3>'+esc(S.user.nama)+'</h3><p style="margin:0 0 14px;color:#6b7280">'+S.user.role+' · '+esc(S.data.config.hotel_nama||'')+'</p>'+
+ (DP?'<p><button class="b1" style="width:100%;justify-content:center" onclick="closeM();installApp()">'+ic('dl',16)+' Pasang Aplikasi</button></p>':'')+
+ '<p><button class="b2" style="width:100%;justify-content:center" onclick="closeM();changePw()">'+ic('lock',16)+' Ubah Password</button></p><p><button class="b2" style="width:100%;justify-content:center" onclick="closeM();logout()">'+ic('out',16)+' Keluar</button></p>')}
+/* Manifest otomatis (upaya terbaik) untuk halaman yang tidak punya manifest, mis. Blogger */
+function pwaInit(){try{if(document.querySelector('link[rel=manifest]'))return;
+ const mk=z=>{const c=document.createElement('canvas');c.width=c.height=z;const g=c.getContext('2d');g.fillStyle='#1E3A2B';g.fillRect(0,0,z,z);g.fillStyle='#84E01B';g.fillRect(z*.28,z*.22,z*.44,z*.56);g.fillStyle='#1E3A2B';[.34,.46,.58].forEach(x=>[.29,.41,.53].forEach(y=>g.fillRect(z*x,z*y,z*.08,z*.08)));g.fillRect(z*.45,z*.64,z*.1,z*.14);return c.toDataURL('image/png')};
+ const m={name:'Front Office & Concierge',short_name:'FO Concierge',start_url:location.origin+location.pathname,scope:location.origin+'/',display:'standalone',background_color:'#F3F5F4',theme_color:'#1E3A2B',lang:'id',icons:[{src:mk(192),sizes:'192x192',type:'image/png',purpose:'any'},{src:mk(512),sizes:'512x512',type:'image/png',purpose:'any'}]};
+ const h=document.head,l=document.createElement('link');l.rel='manifest';l.href='data:application/manifest+json;charset=utf-8,'+encodeURIComponent(JSON.stringify(m));h.appendChild(l);
+ [['theme-color','#1E3A2B'],['mobile-web-app-capable','yes'],['apple-mobile-web-app-capable','yes']].forEach(a=>{const e=document.createElement('meta');e.name=a[0];e.content=a[1];h.appendChild(e)});
+ const t=document.createElement('link');t.rel='apple-touch-icon';t.href=mk(192);h.appendChild(t)}catch(e){}}
+
+/* ===== AKSI ===== */
+function addTx(){form('Transaksi Baru',[['departemen','Departemen','select',['Front Office','Concierge'],S.user.role==='Concierge'?'Concierge':'Front Office'],['kategori','Kategori (mis. Laundry)','text'],['deskripsi','Deskripsi','text'],['nama_tamu','Nama Tamu','text'],['no_kamar','No Kamar','text'],['jumlah','Jumlah (Rp)','number'],['metode_bayar','Metode Bayar','select',METODE,'Cash']],async o=>{
+ if(!o.kategori||!(Number(o.jumlah)>0))return toast('Kategori dan jumlah wajib diisi',1);
+ o.jumlah=Number(o.jumlah);o.tanggal=ymd();o.jam=hm();const r=await api('addTransaksi',{data:o});toast(r.ok?'Transaksi tersimpan':r.msg,!r.ok);if(r.ok){closeM();load()}})}
+function addBk(){form('Booking Concierge',[['jenis_layanan','Layanan','select',LAYANAN,'Airport Transfer'],['tanggal_layanan','Tanggal Layanan','date',0,addDay(1)],['jam','Jam','time',0,'09:00'],['nama_tamu','Nama Tamu','text'],['no_kamar','No Kamar','text'],['no_hp','No HP','text'],['detail','Detail (flight / tujuan)','text'],['harga','Harga (Rp)','number'],['status_bayar','Status Bayar','select',['Lunas','Belum'],'Lunas'],['metode_bayar','Metode Bayar','select',METODE,'Cash'],['catatan','Catatan','text']],async o=>{
+ if(!o.nama_tamu||!o.tanggal_layanan)return toast('Nama tamu dan tanggal layanan wajib diisi',1);
+ o.harga=Number(o.harga)||0;if(o.status_bayar==='Lunas'&&o.harga<=0)return toast('Booking lunas harus punya harga',1);
+ const r=await api('addBooking',{data:o},'Menyimpan booking & sinkron kalender...');toast(r.ok?'Booking tersimpan, todo & kalender dibuat':r.msg,!r.ok);if(r.ok){closeM();load()}})}
+async function doneT(id){const r=await api('doneTodo',{id:id});toast(r.ok?'Tugas selesai':r.msg,!r.ok);if(r.ok)load()}
+function selisih(e){$('#sel').value=rp((Number($('#cd').value)||0)-e)}
+async function doSettle(){const t=S.sd||ymd();if(!confirm('Settlement tanggal '+t+'? Transaksi akan dikunci dan laporan WA dikirim.'))return;
+ const r=await api('settle',{tanggal:t,cash_disetor:Number($('#cd').value)||0,catatan:$('#cn').value},'Memproses settlement, membuat invoice & mengirim laporan WA...');
+ if(!r.ok)return toast(r.msg,1);toast('Settlement berhasil · WA: '+r.settlement.wa_status);if(/^(Dilewati|Gagal)/.test(r.settlement.wa_status)&&confirm('Laporan WA otomatis tidak terkirim ('+r.settlement.wa_status+'). Buka WhatsApp untuk kirim manual?'))window.open('https://wa.me/?text='+encodeURIComponent(waText(r.settlement)));S.sd=null;S.view='rw';load()}
+function openInv(id){const s=S.data.settlement.find(x=>x.id===id),rows=S.data.transaksi.filter(x=>x.settlement_id===id),w=window.open('','_blank');if(!w)return toast('Izinkan pop-up untuk melihat invoice',1);
+ w.document.write('<html><head><title>'+esc(s.invoice_no)+'</title><style>body{font-family:Arial;padding:24px;font-size:13px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ccc;padding:5px;text-align:left}.r{text-align:right}</style></head><body>'+(BR.logo?'<img src="'+BR.logo+'" style="height:56px"><br>':'')+'<h2>'+esc(S.data.config.hotel_nama)+'</h2><h3>Invoice Setoran Harian '+esc(s.invoice_no)+'</h3><p>Tanggal settlement: '+s.tanggal+'<br>Dibuat oleh: '+esc(s.dibuat_oleh)+'</p><table><tr><th>Tgl</th><th>Dept</th><th>Kategori</th><th>Tamu</th><th>Metode</th><th>Jumlah</th></tr>'+rows.map(x=>'<tr><td>'+x.tanggal+'</td><td>'+esc(x.departemen)+'</td><td>'+esc(x.kategori)+'</td><td>'+esc(x.nama_tamu)+'</td><td>'+esc(x.metode_bayar)+'</td><td class="r">'+rp(x.jumlah)+'</td></tr>').join('')+'</table><h3>Ringkasan</h3><p>Cash: '+rp(s.total_cash)+'<br>Transfer: '+rp(s.total_transfer)+'<br>QRIS: '+rp(s.total_qris)+'<br>Kartu: '+rp(s.total_kartu)+'<br><b>Total: '+rp(s.total_semua)+'</b></p><p><b>Cash disetor: '+rp(s.cash_disetor)+'</b><br>Selisih: '+rp(s.selisih)+'<br>Catatan: '+esc(s.catatan)+'</p><br><br><p>Penyetor: ____________ &nbsp;&nbsp;&nbsp; Penerima: ____________</p><script>window.print()<\/script></body></html>');w.document.close()}
+async function saveCfg(){const o={};['hotel_nama','wa_target','wa_token','calendar_id'].forEach(k=>o[k]=$('#c_'+k).value.trim());const r=await api('saveConfig',{data:o});toast(r.ok?'Konfigurasi tersimpan':r.msg,!r.ok);if(r.ok)load()}
+function rndPw(){const c='abcdefghjkmnpqrstuvwxyz23456789';let r='';for(let i=0;i<8;i++)r+=c[Math.floor(Math.random()*c.length)];return r}
+function resetPw(i){const u=S.data.users[i];form('Reset Password: '+esc(u.username),[['password','Password baru (min. 6 karakter)','text',0,rndPw()]],async o=>{
+ if(o.password.length<6)return toast('Password minimal 6 karakter',1);
+ const r=await api('resetPassword',{username:u.username,password:o.password});if(!r.ok)return toast(r.msg,1);
+ sheet('<h3>Password berhasil direset</h3><p style="color:#6b7280">Berikan password baru ini kepada <b>'+esc(u.nama)+'</b> ('+esc(u.username)+'). Sesi login lamanya otomatis berakhir.</p><p style="font-size:20px;font-weight:700;letter-spacing:.04em;background:#f3f5f4;border-radius:12px;padding:12px;text-align:center;user-select:all">'+esc(o.password)+'</p><div class="ra"><button class="b1" onclick="closeM()">Selesai</button></div>')})}
+async function delUser(i){const u=S.data.users[i];if(!confirm('Hapus pengguna '+u.username+' ('+u.role+')? Riwayat transaksi tetap tersimpan.'))return;const r=await api('deleteUser',{username:u.username});toast(r.ok?'Pengguna dihapus':r.msg,!r.ok);if(r.ok)load()}
+function addUser(){form('Tambah / Ubah Pengguna',[['username','Username','text'],['nama','Nama','text'],['password','Password (kosong = tidak diubah)','password'],['role','Role','select',['Admin','Front Office','Concierge'],'Front Office']],async o=>{
+ if(!o.username||!o.nama)return toast('Username dan nama wajib diisi',1);const r=await api('saveUser',{data:o});toast(r.ok?'Pengguna tersimpan':r.msg,!r.ok);if(r.ok){closeM();load()}})}
+pwaInit();setTimeout(()=>{if(!DP)offerInstall()},3500);$('#mod').addEventListener('click',e=>{if(e.target.id==='mod')closeM()});document.body.style.overflow='hidden';$('#ld').innerHTML='<div class="lw"><div class="sp"></div>'+(BR.logo?'<img src="'+BR.logo+'" alt="" style="width:46px;height:46px;object-fit:contain">':ic('hotel',28))+'</div><b id="ldt">Memuat aplikasi...</b><div class="dots"><i></i><i></i><i></i></div>';render();loader(1,'Memuat aplikasi...');setTimeout(()=>loader(0),900);loadBrand();
+</script>
