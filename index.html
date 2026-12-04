@@ -41,7 +41,7 @@ html,body{overscroll-behavior:none}
 .av{width:36px;height:36px;border-radius:50%;background:#84E01B;color:#14301f;font:700 13px 'Plus Jakarta Sans',system-ui,sans-serif;border:0;align-items:center;justify-content:center;cursor:pointer}
 .lgw{position:relative;display:flex;align-items:center;justify-content:center;min-height:100%;padding:32px;background:radial-gradient(900px 500px at 12% 8%,rgba(132,224,27,.16),transparent 60%),radial-gradient(800px 500px at 92% 96%,rgba(30,58,43,.16),transparent 60%),#EEF2EF}
 .lgp{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(360px,430px) 1fr;gap:28px;width:100%;max-width:1060px;background:#1E3A2B;border-radius:32px;padding:26px;box-shadow:0 30px 70px -20px rgba(30,58,43,.5)}
-.lgp::after{content:"";position:absolute;right:-90px;bottom:-110px;width:300px;height:300px;border-radius:50%;background:rgba(132,224,27,.35);pointer-events:none}
+.lgp::after{content:"";position:absolute;right:-90px;bottom:-110px;width:300px;height:300px;border-radius:50%;background:rgba(132,224,27,.16);pointer-events:none}
 .lgh{display:none}
 .lgo{flex:none;width:46px;height:46px;border-radius:50%;background:#1E3A2B;color:#84E01B;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px #E6F6D2}
 .lgc{position:relative;z-index:1;background:#fff;border-radius:24px;padding:34px 32px 26px;display:flex;flex-direction:column}
@@ -66,7 +66,7 @@ html,body{overscroll-behavior:none}
 .fgd{display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1}
 .fc{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;min-height:132px;transition:.2s}.fc:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
 .fc .ci{width:40px;height:40px;border-radius:12px;background:#84E01B;color:#14301f;margin-bottom:auto}.fc b{font-size:24px;letter-spacing:-.02em}.fc .d{font-size:12.5px;opacity:.75}
-.pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px 18px;font-size:12.5px}
+.pill{background:rgba(12,32,21,.72);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px 18px;font-size:12.5px}
 .mg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mg a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;border-radius:16px;background:#f3f5f4;font-size:12px;text-align:center;cursor:pointer;color:#1E3A2B}
 @keyframes up{from{transform:translateY(100%)}to{transform:none}}
 #ins{position:fixed;z-index:2147483150;top:calc(10px + env(safe-area-inset-top,0px));left:12px;right:12px;background:#fff;border:1px solid #e5e7eb;border-radius:20px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:13px;color:#111827;animation:dn .3s ease}
@@ -109,6 +109,46 @@ html,body{overscroll-behavior:none}
 #fo .dng{color:#b91c1c!important;border-color:#fecaca}
 #fo .hasl,#mod .hasl,#ins .hasl{background:#fff!important;padding:5px;box-sizing:border-box;overflow:hidden}
 #fo .hasl img,#mod .hasl img,#ins .hasl img{width:100%;height:100%;object-fit:contain;display:block}
+/* Salinan aturan mobile untuk mode Situs desktop di HP */
+html.mob .lgp{grid-template-columns:1fr;max-width:460px}
+html.mob .lgr{display:none}
+html.mob .sb{display:none}
+html.mob .app{display:block}
+html.mob .mn{padding:0 12px 96px}
+html.mob .top{position:sticky;top:0;z-index:40;margin:0 -12px 14px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 12px;background:#1E3A2B;color:#fff;flex-wrap:nowrap}
+html.mob .top h2{font-size:18px}
+html.mob .top .ud{display:none}
+html.mob .top .av{display:inline-flex}
+html.mob .top .hn{display:block;font-size:11px;opacity:.7}
+html.mob .bn{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid #e5e7eb;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));justify-content:space-around}
+html.mob .bn a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:500;color:#6b7280;cursor:pointer}
+html.mob .bn a i{display:flex;align-items:center;justify-content:center;width:56px;height:30px;border-radius:16px;transition:.2s}
+html.mob .bn a.on{color:#1E3A2B;font-weight:700}
+html.mob .bn a.on i{background:#84E01B}
+html.mob .fab{display:flex;position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:18px;border:0;background:#84E01B;color:#14301f;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.28);z-index:45}
+html.mob .grid{grid-template-columns:1fr 1fr;gap:10px}
+html.mob .fg{grid-template-columns:1fr}
+html.mob .cd{min-height:54px}
+html.mob #toast{bottom:92px}
+html.mob #fo input,html.mob #fo select,html.mob #mod input,html.mob #mod select{font-size:16px}
+html.mob #mod{align-items:flex-end;padding:0}
+html.mob .mb{border-radius:24px 24px 0 0;max-width:none;animation:up .25s ease;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+html.mob .k b{font-size:18px}
+html.mob .ban{padding:14px}
+html.mob .lgw{padding:0;align-items:stretch;background:#1E3A2B}
+html.mob .lgp{display:flex;flex-direction:column;max-width:none;border-radius:0;padding:0;box-shadow:none;background:#1E3A2B}
+html.mob .lgp::after{right:-70px;top:-60px;bottom:auto;width:220px;height:220px}
+html.mob .lgh{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff;padding:calc(40px + env(safe-area-inset-top,0px)) 20px 34px;text-align:center}
+html.mob .lgh .lgo{width:64px;height:64px;background:#84E01B;color:#14301f;box-shadow:0 0 0 6px rgba(132,224,27,.22)}
+html.mob .lgh b{font-size:20px}
+html.mob .lgh span:last-child{font-size:12.5px;opacity:.75}
+html.mob .lgc{border-radius:30px 30px 0 0;flex:1;padding:30px 22px calc(26px + env(safe-area-inset-bottom,0px))}
+html.mob .lbr{display:none}
+html.mob .lgc h2{font-size:24px}
+html.mob #fo .top,html.mob #fo .top h2{color:#fff!important}
+html.mob #fo .top .hn{color:#C6F28F!important;opacity:1}
+html.mob #fo .top .av{color:#14301f!important}
+html.mob #ins{left:12px;right:12px;width:auto}
 </style>
 <div id="fo"></div><div id="mod" style="display:none"></div><div id="toast"></div><div id="bar"></div><div id="ld"></div>
 <script>
@@ -194,10 +234,16 @@ addEventListener('online',()=>{toast('Kembali online');if(S.user)load()});
 const waText=s=>'*SETTLEMENT '+String(S.data.config.hotel_nama).toUpperCase()+'*\nTanggal: '+s.tanggal+'\nInvoice: '+s.invoice_no+'\n\nCash: '+rp(s.total_cash)+'\nTransfer: '+rp(s.total_transfer)+'\nQRIS: '+rp(s.total_qris)+'\nKartu: '+rp(s.total_kartu)+'\n*Total: '+rp(s.total_semua)+'*\n\nCash disetor: '+rp(s.cash_disetor)+'\nSelisih: '+rp(s.selisih)+'\nCatatan: '+(s.catatan||'-');
 async function resendWa(id){const r=await api('resendWa',{id:id},'Mengirim laporan WA...');toast(r.ok?'WA: '+r.wa_status:r.msg,!r.ok);if(r.ok)load()}
 
+/* Chrome HP dengan "Situs desktop" aktif memberi lebar layout ~980px. Deteksi lalu paksa tampilan mobile. */
+function mobFix(){try{const de=document.documentElement;de.style.zoom='';de.classList.remove('mob');
+ const sw=screen.width,w=window.innerWidth,coarse=window.matchMedia&&matchMedia('(pointer:coarse)').matches;
+ if(coarse&&sw<=700&&w>sw*1.4){de.classList.add('mob');de.style.zoom=String(w/sw)}}catch(e){}}
+addEventListener('resize',()=>{clearTimeout(window._mf);window._mf=setTimeout(mobFix,150)});addEventListener('orientationchange',()=>setTimeout(mobFix,250));
+
 /* ===== BRAND / LOGO ===== */
 let BR={name:'',logo:''};try{BR={name:localStorage.getItem('fo_name')||'',logo:localStorage.getItem('fo_logo')||''}}catch(e){}
 const mark=(cls,z,st)=>'<span class="'+cls+(BR.logo?' hasl':'')+'"'+(st?' style="'+st+'"':'')+'>'+(BR.logo?'<img src="'+BR.logo+'" alt="Logo">':ic('hotel',z))+'</span>';
-function setBrand(n,l){BR={name:n||'',logo:l||''};try{localStorage.setItem('fo_name',BR.name);localStorage.setItem('fo_logo',BR.logo)}catch(e){}}
+function setBrand(n,l){if(n==='Nama Hotel Anda'||n==='Hotel Contoh')n='';BR={name:n||'',logo:l||''};try{localStorage.setItem('fo_name',BR.name);localStorage.setItem('fo_logo',BR.logo)}catch(e){}}
 async function loadBrand(){const r=await api('publicInfo');if(r&&r.ok){setBrand(r.hotel_nama,r.logo);if(!S.user)render()}}
 function resizeLogo(file){return new Promise((ok,no)=>{const fr=new FileReader();fr.onerror=()=>no(new Error('Gagal membaca file'));fr.onload=()=>{const im=new Image();im.onerror=()=>no(new Error('File bukan gambar yang valid'));im.onload=()=>{
  for(const t of [[256,'image/png'],[192,'image/png'],[256,'image/webp',.85],[200,'image/webp',.7],[160,'image/jpeg',.8],[120,'image/jpeg',.7]]){const k=Math.min(1,t[0]/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));const g=c.getContext('2d');if(t[1]==='image/jpeg'){g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height)}g.drawImage(im,0,0,c.width,c.height);const u=c.toDataURL(t[1],t[2]);if(u.indexOf('data:'+t[1])===0&&u.length<42000)return ok(u)}
@@ -366,5 +412,5 @@ function resetPw(i){const u=S.data.users[i];form('Reset Password: '+esc(u.userna
 async function delUser(i){const u=S.data.users[i];if(!confirm('Hapus pengguna '+u.username+' ('+u.role+')? Riwayat transaksi tetap tersimpan.'))return;const r=await api('deleteUser',{username:u.username});toast(r.ok?'Pengguna dihapus':r.msg,!r.ok);if(r.ok)load()}
 function addUser(){form('Tambah / Ubah Pengguna',[['username','Username','text'],['nama','Nama','text'],['password','Password (kosong = tidak diubah)','password'],['role','Role','select',['Admin','Front Office','Concierge'],'Front Office']],async o=>{
  if(!o.username||!o.nama)return toast('Username dan nama wajib diisi',1);const r=await api('saveUser',{data:o});toast(r.ok?'Pengguna tersimpan':r.msg,!r.ok);if(r.ok){closeM();load()}})}
-pwaInit();setTimeout(()=>{if(!DP)offerInstall()},3500);$('#mod').addEventListener('click',e=>{if(e.target.id==='mod')closeM()});document.body.style.overflow='hidden';$('#ld').innerHTML='<div class="lw"><div class="sp"></div>'+(BR.logo?'<img src="'+BR.logo+'" alt="" style="width:46px;height:46px;object-fit:contain">':ic('hotel',28))+'</div><b id="ldt">Memuat aplikasi...</b><div class="dots"><i></i><i></i><i></i></div>';render();loader(1,'Memuat aplikasi...');setTimeout(()=>loader(0),900);loadBrand();
+mobFix();pwaInit();setTimeout(()=>{if(!DP)offerInstall()},3500);$('#mod').addEventListener('click',e=>{if(e.target.id==='mod')closeM()});document.body.style.overflow='hidden';$('#ld').innerHTML='<div class="lw"><div class="sp"></div>'+(BR.logo?'<img src="'+BR.logo+'" alt="" style="width:46px;height:46px;object-fit:contain">':ic('hotel',28))+'</div><b id="ldt">Memuat aplikasi...</b><div class="dots"><i></i><i></i><i></i></div>';render();loader(1,'Memuat aplikasi...');setTimeout(()=>loader(0),900);loadBrand();
 </script>
