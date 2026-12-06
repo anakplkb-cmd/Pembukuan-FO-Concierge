@@ -73,7 +73,7 @@ html,body{overscroll-behavior:none}
 #ins .ib{display:flex;gap:12px;align-items:flex-start}#ins b{font-size:14px}#ins p{margin:4px 0 0;color:#4b5563;line-height:1.45}
 #ins .ia{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
 @keyframes dn{from{transform:translateY(-120%);opacity:0}to{transform:none;opacity:1}}
-@media(min-width:801px){#ins{left:auto;right:20px;width:390px}}
+@media(min-width:801px){#ins{left:auto;right:20px;width:380px;top:auto;bottom:20px;animation:up .3s ease}}
 @media(max-width:900px){.lgp{grid-template-columns:1fr;max-width:460px}.lgr{display:none}}
 @media(max-width:800px){
 .sb{display:none}.app{display:block}.mn{padding:0 12px 96px}
@@ -97,7 +97,7 @@ html,body{overscroll-behavior:none}
 }
 /* Teks di area gelap: putih atau hijau muda (diperkuat agar tidak ditimpa tema Blogger) */
 #fo .lgr,#fo .lgr h3,#fo .lgr b{color:#fff!important}
-#fo .rh h3 .hl{color:#84E01B!important}
+#fo .rh h3 .hlt{color:#84E01B!important;display:inline}
 #fo .fc .d,#fo .chip,#fo .pill{color:#C6F28F!important;opacity:1}
 #fo .fc .ci,#fo .lgh .lgo,#fo .sb h4 .ci{color:#14301f!important}
 #fo .lgh,#fo .lgh b{color:#fff!important}#fo .lgh span:last-child{color:#C6F28F!important;opacity:1}
@@ -148,6 +148,14 @@ html,body{overscroll-behavior:none}
 .trend{display:flex;align-items:flex-end;gap:8px;height:110px;margin-top:14px}.trend .tc{flex:1;text-align:center;font-size:11px;color:#6b7280;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;height:100%}.trend .tc i{display:block;background:#cfe9b0;border-radius:6px 6px 0 0;min-height:3px}.trend .tc.on i{background:#84E01B}.trend .tc.on{color:#1E3A2B;font-weight:700}
 .mnav{display:flex;align-items:center;gap:8px}.mnav b{min-width:120px;text-align:center}
 @media(max-width:800px){.rep{grid-template-columns:1fr}.dnut{width:160px;height:160px}.mnav b{min-width:100px}}
+/* Login: ikon fitur, Caps Lock | Notifikasi */
+.fi{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#84E01B;color:#14301f;margin-bottom:auto;flex:none}.fi svg{display:block}#fo .fi{color:#14301f!important}
+.caps{color:#b45309;font-size:12px;margin:-8px 0 12px}
+.tr{display:flex;align-items:center;gap:6px}
+.bell{position:relative;border:0;background:transparent;width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#374151;cursor:pointer}.bell:hover{background:rgba(0,0,0,.06)}
+.bdg{position:absolute;top:0;right:0;min-width:17px;height:17px;border-radius:99px;background:#ef4444;color:#fff;font-weight:700;font-size:10px;line-height:17px;text-align:center;padding:0 4px;font-style:normal;border:2px solid #fff;box-sizing:content-box}
+.nt{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:14px;margin:6px 0;cursor:pointer;background:#f6f8f7;border-left:4px solid #9ca3af}.nt.warn{border-color:#F59E0B;background:#FFFBEB}.nt.err{border-color:#ef4444;background:#FEF2F2}.nt.info{border-color:#84E01B;background:#F7FDF0}.nt b{color:#111827}.nt .ci{flex:none}
+@media(max-width:800px){#fo .top .bell{color:#fff}#fo .top .bell:hover{background:rgba(255,255,255,.12)}.bdg{border-color:#1E3A2B}}
 /* Salinan aturan mobile untuk mode Situs desktop di HP */
 html.mob .lgp{grid-template-columns:1fr;max-width:460px}
 html.mob .lgr{display:none}
@@ -202,14 +210,17 @@ html.mob #mod input,html.mob #mod select{padding:10px 12px;margin-top:4px;border
 html.mob .rep{grid-template-columns:1fr}
 html.mob .dnut{width:160px;height:160px}
 html.mob .mnav b{min-width:100px}
-html.mob #ins{left:12px;right:12px;width:auto}
+html.mob #fo .top .bell{color:#fff}
+html.mob #fo .top .bell:hover{background:rgba(255,255,255,.12)}
+html.mob .bdg{border-color:#1E3A2B}
+html.mob #ins{left:12px;right:12px;width:auto;top:calc(10px + env(safe-area-inset-top,0px));bottom:auto;animation:dn .3s ease}
 </style>
 <div id="fo"></div><div id="mod" style="display:none"></div><div id="toast"></div><div id="bar"></div><div id="ld"></div>
 <script>
 // KONFIGURASI APLIKASI
 // UBAH IS_PREVIEW KE false JIKA AKAN DI-DEPLOY KE BLOGGER
 const IS_PREVIEW = false; // Set default true untuk Canvas
-const GAS_URL = "https://script.google.com/macros/s/AKfycbyBQ1I87oqPohmHovGIhuU6pta0aSNr-a5FJaTWrRFzwQyidHGaMCPBvX4xzW1MsU0aMQ/exec";
+const GAS_URL = "https://script.google.com/macros/s/AKfycbxvGJCsYIkgPVNfbpmhIBzoEXobGA82ZNcu2gg0icu_WnoKYkMm7-Z_5viI2KJjUMbF2A/exec";
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -253,7 +264,8 @@ edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"
 ban:'<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>',
 x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
 tag:'<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/>',
-printer:'<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/>'};
+printer:'<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/>',
+bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>'};
 const MI={Cash:'cash',Transfer:'st',QRIS:'qr',Kartu:'card'};
 const ic=(n,z)=>'<svg class="ic" width="'+(z||18)+'" height="'+(z||18)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+IC[n]+'</svg>';
 const ALL=[['dash','Dashboard','dash','Beranda'],['tx','Transaksi','tx','Transaksi'],['bk','Booking Concierge','bk','Booking'],['todo','Todo Harian','todo','Todo'],['cal','Kalender','cal','Kalender'],['st','Settlement','st','Settlement'],['rw','Riwayat & Invoice','rw','Riwayat'],['kat','Katalog Item','tag','Katalog'],['set','Pengaturan','set','Atur']];
@@ -300,6 +312,52 @@ function mobFix(){try{const de=document.documentElement;de.style.zoom='';de.clas
  const sw=screen.width,w=window.innerWidth,coarse=window.matchMedia&&matchMedia('(pointer:coarse)').matches;
  if(coarse&&sw<=700&&w>sw*1.4){de.classList.add('mob');de.style.zoom=String(w/sw)}}catch(e){}}
 addEventListener('resize',()=>{clearTimeout(window._mf);window._mf=setTimeout(mobFix,150)});addEventListener('orientationchange',()=>setTimeout(mobFix,250));
+
+/* ===== NOTIFIKASI ===== */
+const sigOf=r=>JSON.stringify([r.transaksi.map(x=>x.id+x.status+x.status_bayar+x.jumlah+(x.diubah_waktu||'')).join(),r.booking.map(x=>x.id+x.status_tugas+x.status_bayar+x.jam).join(),r.todo.map(x=>x.id+x.status).join(),r.settlement.length,(r.produk||[]).length]);
+const LV={err:0,warn:1,info:2};
+function alerts(){const D=S.data;if(!D)return[];const t=ymd(),now=new Date(),nm=now.getHours()*60+now.getMinutes(),T=D.transaksi,A=[],sm=a=>a.reduce((s,x)=>s+Number(x.jumlah),0);
+ const pp=T.filter(x=>x.status==='Belum Settle'&&!isPaid(x)),ppOld=pp.filter(x=>x.tanggal<t),pend=T.filter(x=>x.status==='Belum Settle'&&isPaid(x)),old=pend.filter(x=>x.tanggal<t);
+ if(pp.length)A.push({k:'pp',lv:ppOld.length?'err':'warn',ic:'alert',t:pp.length+' transaksi Pending Payment',d:rp(sm(pp))+(ppOld.length?' · '+ppOld.length+' sejak hari sebelumnya':''),fn:"kpi('pp')",c:1});
+ D.booking.filter(b=>b.tanggal_layanan===t&&b.status_tugas!=='Selesai').forEach(b=>{const m=mnt(b.jam)-nm;if(m>=-15&&m<=60)A.push({k:'soon:'+b.id,lv:'warn',ic:'bk',t:(m>0?'Mulai dalam '+m+' menit':m>=-1?'Mulai sekarang':'Sudah mulai '+(-m)+' menit lalu')+' · '+b.jenis_layanan,d:bRange(b)+' · '+b.nama_tamu+(b.no_kamar?' · Kamar '+b.no_kamar:''),fn:"bkDetail('"+b.id+"')",c:1,push:m>=0&&m<=30})});
+ const td=D.todo.filter(x=>x.status!=='Selesai'&&x.tanggal<=t),late=td.filter(x=>x.tanggal<t);
+ if(td.length)A.push({k:'todo',lv:late.length?'err':'info',ic:'todo',t:td.length+' tugas belum selesai',d:(late.length?late.length+' terlewat · ':'')+'Ketuk untuk melihat',fn:"go('todo')",c:late.length?1:0});
+ if(old.length)A.push({k:'old',lv:'err',ic:'clock',t:old.length+' transaksi belum di-settle',d:'Dari hari sebelumnya · '+rp(sm(old)),fn:"go('st')",c:1});
+ if(pend.length&&nm>=mnt(D.config.jam_settle||'18:00'))A.push({k:'settle',lv:'warn',ic:'st',t:'Waktunya settlement',d:pend.length+' transaksi lunas · '+rp(sm(pend)),fn:"go('st')",c:1});
+ const bb=D.booking.filter(b=>b.tanggal_layanan===addDay(1));if(bb.length)A.push({k:'bkb',lv:'info',ic:'cal',t:bb.length+' booking besok',d:bb.slice(0,2).map(b=>b.jam+' '+b.jenis_layanan).join(', ')+(bb.length>2?' dst':''),fn:"kpi('bkb')",c:0});
+ const ls=D.settlement[D.settlement.length-1];if(ls&&/^Gagal/.test(ls.wa_status))A.push({k:'wa:'+ls.id,lv:'err',ic:'send',t:'Laporan WA settlement gagal',d:'Periksa device Fonnte, lalu Kirim WA di Riwayat',fn:"go('rw')",c:1});
+ return A.sort((a,b)=>LV[a.lv]-LV[b.lv])}
+const alertCount=()=>alerts().filter(a=>a.c).length;
+function refreshBadge(){const b=document.getElementById('bdg');if(!b)return;const n=alertCount();b.textContent=n;b.style.display=n?'':'none'}
+const notifOn=()=>{try{return localStorage.getItem('fo_notif')==='1'}catch(e){return false}};
+const viewOf=f=>(String(f).match(/^go\('(\w+)'\)/)||[])[1]||(/^bkDetail/.test(f)?'bk':/^txDetail/.test(f)?'tx':'dash');
+async function pushNote(title,body,view,tag){try{if(!('Notification' in window)||Notification.permission!=='granted'||!notifOn())return false;
+ const o={body:body,tag:tag,icon:BR.logo||'icon-192.png',badge:'icon-192.png',data:{view:view},vibrate:[120,60,120]};
+ if('serviceWorker' in navigator&&navigator.serviceWorker.controller){const r=await navigator.serviceWorker.ready;await r.showNotification(title,o)}
+ else{const n=new Notification(title,o);n.onclick=()=>{window.focus();if(S.user)go(view);n.close()}}return true}catch(e){return false}}
+async function note(t,b,fn,tag,toastIt){const ok=await pushNote(t,b,viewOf(fn),tag);if(!ok&&toastIt)toast(t+': '+b)}
+function notifyCheck(){if(!S.data||!S.user)return;const t=ymd(),me=S.user.username;let nk={},ch=0;try{nk=JSON.parse(localStorage.getItem('fo_nk')||'{}')}catch(e){}
+ const dev=notifOn()&&('Notification' in window)&&Notification.permission==='granted',once=(k,fn,tz)=>{if(!dev&&!tz)return;const kk=t+'|'+k;if(nk[kk])return;nk[kk]=1;ch=1;fn()};
+ alerts().forEach(a=>{
+  if(a.k.indexOf('soon:')===0&&a.push)once(a.k,()=>note(a.t,a.d,a.fn,a.k,true),1);
+  else if(a.k==='settle'||a.k==='old'||a.k==='todo'||a.k.indexOf('wa:')===0)once(a.k,()=>note(a.t,a.d,a.fn,a.k));
+  else if(a.k==='pp'&&a.lv==='err')once('ppold',()=>note(a.t,a.d,a.fn,'ppold'))});
+ const ids=S.data.transaksi.filter(x=>x.status==='Belum Settle'&&!isPaid(x)).map(x=>x.id);
+ if(S._pp)ids.filter(i=>S._pp.indexOf(i)<0).forEach(i=>{const x=txOf(i);if(x&&x.dibuat_oleh!==me)once('ppnew:'+i,()=>note('Pending Payment baru',x.kategori+' · '+rp(x.jumlah)+(x.nama_tamu?' · '+x.nama_tamu:''),"txDetail('"+i+"')",'ppnew'+i,true),1)});
+ S._pp=ids;
+ if(ch){const o={};Object.keys(nk).filter(k=>k.slice(0,10)>=addDay(-3)).forEach(k=>o[k]=1);try{localStorage.setItem('fo_nk',JSON.stringify(o))}catch(e){}}}
+const canRerender=()=>{const a=document.activeElement;return!(a&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName))&&$('#mod').style.display!=='flex'&&['st','set'].indexOf(S.view)<0};
+async function poll(){if(!S.user||!S.data||document.hidden||window._polling||navigator.onLine===false)return;window._polling=1;
+ try{const r=await api('getAll',{},null,true);if(!r||!r.ok)return;const sg=sigOf(r),chg=sg!==S._sig;S._sig=sg;S.data=r;setBrand(r.config.hotel_nama,r.config.logo);notifyCheck();refreshBadge();if(chg&&canRerender())render()}finally{window._polling=0}}
+function initNotif(){setInterval(()=>{if(S.user&&S.data){refreshBadge();notifyCheck()}},60000);setInterval(poll,90000);
+ if(document.addEventListener)document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
+ if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.go&&S.user&&ALL.some(m=>m[0]===e.data.go))go(e.data.go)})}
+function devNotifBox(){const ok='Notification' in window,pm=ok?Notification.permission:'unsupported',on=pm==='granted'&&notifOn();
+ return'<div class="payb" style="margin-top:12px"><b>Notifikasi perangkat</b><div class="sub" style="font-size:12.5px">'+(!ok?'Browser ini tidak mendukung notifikasi perangkat. Notifikasi tetap muncul di dalam aplikasi.':pm==='denied'?'Diblokir. Izinkan lewat pengaturan situs di browser.':on?'Aktif. Pengingat muncul selama aplikasi terbuka atau berjalan di latar belakang.':'Nonaktif. Aktifkan agar pengingat muncul sebagai notifikasi di HP atau komputer.')+'</div>'+(ok&&pm!=='denied'?'<div style="margin-top:8px"><button class="b1 sm" onclick="'+(on?'notifOff()':'notifAllow()')+'">'+(on?'Matikan':'Aktifkan')+'</button>'+(on?' <button class="b2 sm" onclick="notifTest()">Kirim tes</button>':'')+'</div>':'')+'</div>'}
+function notifPanel(){const A=alerts();sheet('<h3>Notifikasi</h3>'+(A.length?A.map(a=>'<div class="nt '+a.lv+'" onclick="closeM();'+a.fn+'"><span class="ci">'+ic(a.ic,16)+'</span><div><b>'+esc(a.t)+'</b><div class="sub">'+esc(a.d)+'</div></div></div>').join(''):'<p class="sub">Tidak ada notifikasi. Semua beres.</p>')+devNotifBox()+'<div class="ra"><button class="b1" onclick="closeM()">Tutup</button></div>')}
+async function notifAllow(){try{const r=await Notification.requestPermission();if(r==='granted'){try{localStorage.setItem('fo_notif','1')}catch(e){}toast('Notifikasi perangkat aktif');await pushNote('Notifikasi aktif','Pengingat FO Concierge akan muncul di sini.','dash','welcome')}else toast('Izin notifikasi tidak diberikan',1)}catch(e){toast('Notifikasi tidak didukung di browser ini',1)}notifPanel()}
+function notifOff(){try{localStorage.setItem('fo_notif','0')}catch(e){}toast('Notifikasi perangkat dimatikan');notifPanel()}
+async function notifTest(){const ok=await pushNote('Tes notifikasi','Jika Anda melihat ini, notifikasi berfungsi.','dash','test'+Date.now());toast(ok?'Notifikasi tes dikirim':'Gagal menampilkan notifikasi',!ok)}
 
 /* ===== BRAND / LOGO ===== */
 let BR={name:'',logo:''};try{BR={name:localStorage.getItem('fo_name')||'',logo:localStorage.getItem('fo_logo')||''}}catch(e){}
@@ -370,10 +428,10 @@ function mock(a,p){
 }
 
 /* ===== API ===== */
-async function api(a,p,msg){p=p||{};p.user=S.user&&S.user.username;bar(1);if(msg)loader(1,msg);
+async function api(a,p,msg,q){p=p||{};p.user=S.user&&S.user.username;if(!q)bar(1);if(msg)loader(1,msg);
  try{if(!IS_PREVIEW&&!navigator.onLine)return{ok:false,msg:'Tidak ada koneksi internet'};if(IS_PREVIEW){await new Promise(r=>setTimeout(r,550));return mock(a,p)}
   const r=await fetch(GAS_URL,{method:'POST',body:JSON.stringify(Object.assign({action:a,token:S.token},p))}),j=await r.json();if(j&&j.ok===false&&j.msg==='Aksi tidak dikenal')j.msg='Server belum diperbarui. Di Apps Script pilih Deploy > Manage deployments > Edit > New version > Deploy.';return j;
- }catch(e){return{ok:false,msg:'Koneksi gagal: '+e.message}}finally{bar(0);if(msg)loader(0)}}
+ }catch(e){return{ok:false,msg:'Koneksi gagal: '+e.message}}finally{if(!q)bar(0);if(msg)loader(0)}}
 function toast(m,er){const t=$('#toast');t.textContent=m;t.className=er?'er':'';t.style.display='block';clearTimeout(window._tt);window._tt=setTimeout(()=>t.style.display='none',er?7500:3800)}
 function closeM(){$('#mod').style.display='none'}
 function form(title,fs,cb){window._cb=cb;window._fs=fs;
@@ -393,14 +451,15 @@ function loginHtml(){
  '<div class="lgc"><div class="lbr">'+mark('lgo',22)+'<div><b>'+esc(BR.name||'Front Office & Concierge')+'</b><small>Pembukuan & settlement harian</small></div></div>'+
  '<h2>Selamat datang kembali</h2><p class="mt">Masuk untuk mengelola transaksi, booking, todo, dan settlement harian.</p>'+
  '<label class="fl" for="lu"><span>USERNAME</span><div class="inp">'+ic('user',18)+'<input id="lu" value="'+esc(ru)+'" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Masukkan username" onkeydown="if(event.key===\'Enter\')$(\'#lp\').focus()"></div></label>'+
- '<label class="fl" for="lp"><span>PASSWORD</span><div class="inp">'+ic('lock',18)+'<input id="lp" type="password" autocomplete="current-password" placeholder="Masukkan password" onkeydown="if(event.key===\'Enter\')login()"><button type="button" class="eye" aria-label="Tampilkan password" onclick="togglePw()">'+ic('eye',18)+'</button></div></label>'+
+ '<label class="fl" for="lp"><span>PASSWORD</span><div class="inp">'+ic('lock',18)+'<input id="lp" type="password" autocomplete="current-password" placeholder="Masukkan password" onkeydown="if(event.key===\'Enter\')login()" onkeyup="capsChk(event)"><button type="button" class="eye" aria-label="Tampilkan password" onclick="togglePw()">'+ic('eye',18)+'</button></div></label><div id="caps" class="caps" style="display:none">Caps Lock sedang aktif</div>'+
  '<div class="opt"><label><input type="checkbox" id="lr"'+(ru?' checked':'')+'> Ingat username</label><a onclick="toast(\'Hubungi admin untuk mengatur ulang password\')">Lupa password?</a></div>'+
  '<div id="lerr" class="lerr" style="display:none"></div><button class="lbtn" id="lbtn" onclick="login()"><span id="lbt">Masuk</span>'+ic('arrow',18)+'</button>'+
  (IS_PREVIEW?'<div class="demo"><span>Akun demo:</span><button onclick="fillDemo(\'admin\')">Admin</button><button onclick="fillDemo(\'kasir\')">Kasir</button></div>':'')+
  '<p class="ft">Sesi login aman · Data tersimpan di Google Sheets Anda</p></div>'+
- '<div class="lgr"><div class="rh"><h3>Pusat kendali harian untuk operasional <span class="hl">front office & concierge</span>.</h3><span class="chip">Google Sheets database</span></div><div class="fgd">'+
- fc.map(f=>'<div class="fc"><span class="ci">'+ic(f[2],20)+'</span><b>'+f[0]+'</b><span class="d">'+f[1]+'</span></div>').join('')+
+ '<div class="lgr"><div class="rh"><h3>Pusat kendali harian untuk operasional <span class="hlt">front office & concierge</span>.</h3><span class="chip">Google Sheets database</span></div><div class="fgd">'+
+ fc.map(f=>'<div class="fc"><span class="fi">'+ic(f[2],20)+'</span><b>'+f[0]+'</b><span class="d">'+f[1]+'</span></div>').join('')+
  '</div><div class="pill">Transaksi, booking, todo, kalender, settlement, dan laporan WA.</div></div></div></div>'}
+function capsChk(e){try{$('#caps').style.display=e.getModifierState&&e.getModifierState('CapsLock')?'block':'none'}catch(x){}}
 function togglePw(){const i=$('#lp');i.type=i.type==='password'?'text':'password'}
 function fillDemo(u){$('#lu').value=u;$('#lp').value='edudigital';$('#lp').focus()}
 async function login(){const b=$('#lbtn'),e=$('#lerr'),t=$('#lbt'),u=$('#lu').value.trim(),pw=$('#lp').value;e.style.display='none';
@@ -410,8 +469,8 @@ async function login(){const b=$('#lbtn'),e=$('#lerr'),t=$('#lbt'),u=$('#lu').va
  if(!r.ok)return fail(r.msg);
  try{if($('#lr').checked)localStorage.setItem('fo_user',u);else localStorage.removeItem('fo_user')}catch(x){}
  S.token=r.token;S.user=Object.assign({},r.user,{role:r.user.role==='Admin'?'Admin':'Kasir'});S.view=ALL.some(m=>m[0]===location.hash.slice(1))?location.hash.slice(1):'dash';S.data=null;render();await load()}
-async function load(){const r=await api('getAll');if(!r.ok){toast(r.msg,1);if(/sesi/i.test(r.msg))logout();return}S.data=r;setBrand(r.config.hotel_nama,r.config.logo);render()}
-function logout(){S.user=null;S.token='';S.data=null;render()}
+async function load(){const r=await api('getAll');if(!r.ok){toast(r.msg,1);if(/sesi/i.test(r.msg))logout();return}S.data=r;S._sig=sigOf(r);setBrand(r.config.hotel_nama,r.config.logo);render();notifyCheck()}
+function logout(){S.user=null;S.token='';S.data=null;S._pp=null;S._sig=null;render()}
 function go(v){S.view=v;render()}
 
 /* ===== VIEWS ===== */
@@ -470,7 +529,7 @@ rw(){const L=S.data.settlement.slice().reverse();return'<div class="card"><table
 kat(){const P=S.data.produk||[],G={};P.forEach(p=>{(G[p.kategori]=G[p.kategori]||[]).push(p)});const ks=Object.keys(G).sort(),off=p=>String(p.aktif).toUpperCase()==='FALSE';
  return'<p><button class="b1" onclick="addProduk()">'+ic('plus',16)+' Item Baru</button></p><p class="sub">Tambahkan kategori, jenis item, dan harganya. Item ini muncul di form Transaksi Baru, dan pendapatan dilaporkan per kategori di Beranda.</p>'+
  (ks.length?ks.map(k=>'<div class="card"><div class="top"><h3 style="margin:0">'+esc(k)+'</h3><span class="sub">'+G[k].length+' item</span></div>'+G[k].sort((a,b)=>String(a.nama).localeCompare(String(b.nama))).map(p=>'<div class="li" style="cursor:default'+(off(p)?';opacity:.55':'')+'"><div><b>'+esc(p.nama)+'</b><div class="sub">'+rp(p.harga_default)+(off(p)?' · nonaktif':'')+'</div></div><div style="text-align:right"><button class="b2 sm" onclick="editProduk(\''+p.id+'\')">'+ic('edit',13)+' Edit</button> <button class="b2 sm" onclick="togProduk(\''+p.id+'\')">'+(off(p)?'Aktifkan':'Nonaktifkan')+'</button> <button class="b2 sm dng" onclick="delProduk(\''+p.id+'\')">'+ic('trash',13)+'</button></div></div>').join('')+'</div>').join(''):'<div class="card">Belum ada item. Mulai dengan kategori seperti Laundry, Airport Transfer, atau Spa, lengkap dengan harganya.</div>')},
-set(){const c=S.data.config;return'<div class="card"><h3>Akun Saya</h3><p style="margin:0 0 10px;color:#6b7280">Masuk sebagai <b>'+esc(S.user.nama)+'</b> ('+S.user.role+')</p><button class="b2" onclick="changePw()">'+ic('lock',14)+' Ubah Password</button></div><div class="card"><h3>Logo Perusahaan</h3><div class="al" style="gap:16px;flex-wrap:wrap">'+mark('lgo',30,'width:72px;height:72px')+'<div><button class="b1" onclick="$(\'#lf\').click()">'+ic('plus',16)+' Pilih Logo</button>'+(BR.logo?'<button class="b2 dng" onclick="delLogo()">'+ic('trash',14)+' Hapus Logo</button>':'')+'<p style="margin:6px 0 0;color:#6b7280;font-size:12px">PNG, JPG, atau WEBP. Otomatis diperkecil agar muat di Google Sheets. Logo tampil di login, menu, dan invoice.</p></div></div><input type="file" id="lf" accept="image/png,image/jpeg,image/webp" style="display:none" onchange="pickLogo(this)"></div><div class="card"><h3>Konfigurasi</h3><div class="fg">'+[['hotel_nama','Nama Hotel / Properti'],['wa_target','Nomor / Grup WA tujuan (62xxx)'],['wa_token','Token Fonnte'],['calendar_id','ID Google Calendar (kosong = default)']].map(f=>'<label>'+f[1]+'<input id="c_'+f[0]+'" value="'+esc(c[f[0]])+'"></label>').join('')+'</div><p><button class="b1" onclick="saveCfg()">Simpan Konfigurasi</button><button class="b2" onclick="testWa()">'+ic('send',14)+' Tes Kirim WA</button></p><p style="margin:0;color:#6b7280;font-size:12px">Setelah mengisi token, tekan Simpan lalu Tes Kirim WA. Pastikan device di dashboard Fonnte berstatus connected.</p></div><div class="card"><h3>Pengguna</h3><table><tr><th>Username</th><th>Nama</th><th>Role</th><th>Aksi</th></tr>'+S.data.users.map((u,i)=>'<tr><td>'+esc(u.username)+'</td><td>'+esc(u.nama)+'</td><td>'+esc(u.role)+'</td><td><button class="b2" onclick="resetPw('+i+')">'+ic('lock',14)+' Reset Password</button>'+(u.role==='Admin'?'':' <button class="b2 dng" onclick="delUser('+i+')">'+ic('trash',14)+' Hapus</button>')+'</td></tr>').join('')+'</table><p><button class="b2" onclick="addUser()">+ Tambah / Ubah Pengguna</button></p></div>'}
+set(){const c=S.data.config;return'<div class="card"><h3>Akun Saya</h3><p style="margin:0 0 10px;color:#6b7280">Masuk sebagai <b>'+esc(S.user.nama)+'</b> ('+S.user.role+')</p><button class="b2" onclick="changePw()">'+ic('lock',14)+' Ubah Password</button></div><div class="card"><h3>Logo Perusahaan</h3><div class="al" style="gap:16px;flex-wrap:wrap">'+mark('lgo',30,'width:72px;height:72px')+'<div><button class="b1" onclick="$(\'#lf\').click()">'+ic('plus',16)+' Pilih Logo</button>'+(BR.logo?'<button class="b2 dng" onclick="delLogo()">'+ic('trash',14)+' Hapus Logo</button>':'')+'<p style="margin:6px 0 0;color:#6b7280;font-size:12px">PNG, JPG, atau WEBP. Otomatis diperkecil agar muat di Google Sheets. Logo tampil di login, menu, dan invoice.</p></div></div><input type="file" id="lf" accept="image/png,image/jpeg,image/webp" style="display:none" onchange="pickLogo(this)"></div><div class="card"><h3>Konfigurasi</h3><div class="fg">'+[['hotel_nama','Nama Hotel / Properti'],['wa_target','Nomor / Grup WA tujuan (62xxx)'],['wa_token','Token Fonnte'],['calendar_id','ID Google Calendar (kosong = default)'],['jam_settle','Pengingat settlement mulai jam (HH:mm)']].map(f=>'<label>'+f[1]+'<input id="c_'+f[0]+'" value="'+esc(c[f[0]]||(f[0]==='jam_settle'?'18:00':''))+'"></label>').join('')+'</div><p><button class="b1" onclick="saveCfg()">Simpan Konfigurasi</button><button class="b2" onclick="testWa()">'+ic('send',14)+' Tes Kirim WA</button></p><p style="margin:0;color:#6b7280;font-size:12px">Setelah mengisi token, tekan Simpan lalu Tes Kirim WA. Pastikan device di dashboard Fonnte berstatus connected.</p></div><div class="card"><h3>Pengguna</h3><table><tr><th>Username</th><th>Nama</th><th>Role</th><th>Aksi</th></tr>'+S.data.users.map((u,i)=>'<tr><td>'+esc(u.username)+'</td><td>'+esc(u.nama)+'</td><td>'+esc(u.role)+'</td><td><button class="b2" onclick="resetPw('+i+')">'+ic('lock',14)+' Reset Password</button>'+(u.role==='Admin'?'':' <button class="b2 dng" onclick="delUser('+i+')">'+ic('trash',14)+' Hapus</button>')+'</td></tr>').join('')+'</table><p><button class="b2" onclick="addUser()">+ Tambah / Ubah Pengguna</button></p></div>'}
 };
 function render(){
  if(!S.user){$('#fo').innerHTML=loginHtml();setTimeout(()=>{const a=$('#lu'),b=$('#lp');if(a&&window.innerWidth>800)(a.value?b:a).focus()},60);return}
@@ -481,7 +540,7 @@ function render(){
  $('#fo').innerHTML='<div class="app"><div class="sb"><h4>'+mark('ci',18,'background:#84E01B;color:#14301f')+'<span>'+hn+'<small>Pembukuan FO & Concierge</small></span></h4>'+
  mn.map(m=>'<a class="'+(m[0]===S.view?'on':'')+'" onclick="go(\''+m[0]+'\')">'+ic(m[2])+'<span>'+m[1]+'</span></a>').join('')+
  (DP?'<a onclick="installApp()">'+ic('dl')+'<span>Pasang App</span></a>':'')+'<a onclick="changePw()">'+ic('lock')+'<span>Ubah Password</span></a><a onclick="logout()" style="margin-top:4px;opacity:.8">'+ic('out')+'<span>Keluar</span></a></div>'+
- '<div class="mn"><div class="top"><div><h2>'+cur[1]+'</h2><small class="hn">'+hn+'</small></div><span class="ud">'+esc(S.user.nama)+' · '+S.user.role+(IS_PREVIEW?' · <b>PREVIEW</b>':'')+'</span><button class="av" onclick="userMenu()">'+ini+'</button></div>'+V[S.view]()+'</div>'+
+ '<div class="mn"><div class="top"><div><h2>'+cur[1]+'</h2><small class="hn">'+hn+'</small></div><div class="tr"><span class="ud">'+esc(S.user.nama)+' · '+S.user.role+(IS_PREVIEW?' · <b>PREVIEW</b>':'')+'</span><button class="bell" onclick="notifPanel()" aria-label="Notifikasi">'+ic('bell',20)+(function(){const n=alertCount();return'<i class="bdg" id="bdg"'+(n?'':' style="display:none"')+'>'+n+'</i>'})()+'</button><button class="av" onclick="userMenu()">'+ini+'</button></div></div>'+V[S.view]()+'</div>'+
  '<nav class="bn">'+pri.map(m=>'<a class="'+(m[0]===S.view?'on':'')+'" onclick="go(\''+m[0]+'\')"><i>'+ic(m[2],22)+'</i><span>'+m[3]+'</span></a>').join('')+
  (more.length?'<a class="'+(more.some(m=>m[0]===S.view)?'on':'')+'" onclick="moreMenu()"><i>'+ic('more',22)+'</i><span>Lainnya</span></a>':'')+'</nav>'+
  ((S.view==='bk'||S.view==='tx')?'<button class="fab" onclick="'+(S.view==='tx'?'addTx':'addBk')+'()">'+ic('plus',26)+'</button>':'')+'</div>'}
@@ -619,7 +678,7 @@ async function doSettle(){const t=S.sd||ymd();if(!confirm('Settlement tanggal '+
  if(!r.ok)return toast(r.msg,1);toast('Settlement berhasil · WA: '+r.settlement.wa_status);if(/^(Dilewati|Gagal)/.test(r.settlement.wa_status)&&confirm('Laporan WA otomatis tidak terkirim ('+r.settlement.wa_status+'). Buka WhatsApp untuk kirim manual?'))window.open('https://wa.me/?text='+encodeURIComponent(waText(r.settlement)));S.sd=null;S.view='rw';load()}
 function openInv(id){const s=S.data.settlement.find(x=>x.id===id),rows=S.data.transaksi.filter(x=>x.settlement_id===id),w=window.open('','_blank');if(!w)return toast('Izinkan pop-up untuk melihat invoice',1);
  w.document.write('<html><head><title>'+esc(s.invoice_no)+'</title><style>body{font-family:Arial;padding:24px;font-size:13px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ccc;padding:5px;text-align:left}.r{text-align:right}</style></head><body>'+(BR.logo?'<img src="'+BR.logo+'" style="height:56px"><br>':'')+'<h2>'+esc(S.data.config.hotel_nama)+'</h2><h3>Invoice Setoran Harian '+esc(s.invoice_no)+'</h3><p>Tanggal settlement: '+s.tanggal+'<br>Dibuat oleh: '+esc(s.dibuat_oleh)+'</p><table><tr><th>Tgl</th><th>Dept</th><th>Kategori</th><th>Tamu</th><th>Metode</th><th>Jumlah</th></tr>'+rows.map(x=>'<tr><td>'+x.tanggal+'</td><td>'+esc(x.departemen)+'</td><td>'+esc(x.kategori)+'</td><td>'+esc(x.nama_tamu)+'</td><td>'+esc(x.metode_bayar)+'</td><td class="r">'+rp(x.jumlah)+'</td></tr>').join('')+'</table><h3>Ringkasan</h3><p>Cash: '+rp(s.total_cash)+'<br>Transfer: '+rp(s.total_transfer)+'<br>QRIS: '+rp(s.total_qris)+'<br>Kartu: '+rp(s.total_kartu)+'<br><b>Total: '+rp(s.total_semua)+'</b></p><p><b>Cash disetor: '+rp(s.cash_disetor)+'</b><br>Selisih: '+rp(s.selisih)+'<br>Catatan: '+esc(s.catatan)+'</p><br><br><p>Penyetor: ____________ &nbsp;&nbsp;&nbsp; Penerima: ____________</p><script>window.print()<\/script></body></html>');w.document.close()}
-async function saveCfg(){const o={};['hotel_nama','wa_target','wa_token','calendar_id'].forEach(k=>o[k]=$('#c_'+k).value.trim());const r=await api('saveConfig',{data:o});toast(r.ok?'Konfigurasi tersimpan':r.msg,!r.ok);if(r.ok)load()}
+async function saveCfg(){const o={};['hotel_nama','wa_target','wa_token','calendar_id','jam_settle'].forEach(k=>o[k]=$('#c_'+k).value.trim());const r=await api('saveConfig',{data:o});toast(r.ok?'Konfigurasi tersimpan':r.msg,!r.ok);if(r.ok)load()}
 function rndPw(){const c='abcdefghjkmnpqrstuvwxyz23456789';let r='';for(let i=0;i<8;i++)r+=c[Math.floor(Math.random()*c.length)];return r}
 function resetPw(i){const u=S.data.users[i];form('Reset Password: '+esc(u.username),[['password','Password baru (min. 6 karakter)','text',0,rndPw()]],async o=>{
  if(o.password.length<6)return toast('Password minimal 6 karakter',1);
@@ -632,5 +691,5 @@ mobFix();pwaInit();setTimeout(()=>{if(!DP)offerInstall()},3500);$('#mod').addEve
 (function(){let y0=null,bx=null;const m=$('#mod');
  m.addEventListener('touchstart',e=>{const t=e.target.closest&&e.target.closest('.gr,.mh');if(t&&!(e.target.closest&&e.target.closest('.x'))){y0=e.touches[0].clientY;bx=m.querySelector('.mb')}},{passive:true});
  m.addEventListener('touchmove',e=>{if(y0==null||!bx)return;bx.style.transition='none';bx.style.transform='translateY('+Math.max(0,e.touches[0].clientY-y0)+'px)'},{passive:true});
- m.addEventListener('touchend',e=>{if(y0==null||!bx)return;const d=e.changedTouches[0].clientY-y0;bx.style.transition='transform .2s';if(d>90)closeM();else bx.style.transform='';y0=null},{passive:true})})();document.body.style.overflow='hidden';$('#ld').innerHTML='<div class="lw"><div class="sp"></div>'+(BR.logo?'<img src="'+BR.logo+'" alt="" style="width:46px;height:46px;object-fit:contain">':ic('hotel',28))+'</div><b id="ldt">Memuat aplikasi...</b><div class="dots"><i></i><i></i><i></i></div>';render();loader(1,'Memuat aplikasi...');setTimeout(()=>loader(0),900);loadBrand();
+ m.addEventListener('touchend',e=>{if(y0==null||!bx)return;const d=e.changedTouches[0].clientY-y0;bx.style.transition='transform .2s';if(d>90)closeM();else bx.style.transform='';y0=null},{passive:true})})();initNotif();document.body.style.overflow='hidden';$('#ld').innerHTML='<div class="lw"><div class="sp"></div>'+(BR.logo?'<img src="'+BR.logo+'" alt="" style="width:46px;height:46px;object-fit:contain">':ic('hotel',28))+'</div><b id="ldt">Memuat aplikasi...</b><div class="dots"><i></i><i></i><i></i></div>';render();loader(1,'Memuat aplikasi...');setTimeout(()=>loader(0),900);loadBrand();
 </script>
