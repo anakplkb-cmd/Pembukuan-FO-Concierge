@@ -2,6 +2,6 @@
 // preview: true  = data dummy untuk mencoba tampilan
 // preview: false = terhubung ke Google Sheets lewat Apps Script
 window.FO_CONFIG = {
-  preview: true,
-  gasUrl: "URL_DEPLOY_GAS_ANDA_DISINI"
+  preview: false,
+  gasUrl: "https://script.google.com/macros/s/AKfycbxqpbv7Sxqaz7P_aIpX5T9qXMlZs6RwUNjyxB-UMPhuwt9UJoG9qlRBHLQhaLPB4L-OSA/exec"
 };
